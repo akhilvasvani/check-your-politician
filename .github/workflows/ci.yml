@@ -1,6 +1,6 @@
 name: la-money-votes CI
 
-# Runs on every PR that touches the pipeline. This intentionally does NOT
+# Runs on every PR into main. This intentionally does NOT
 # fetch live from the LA Ethics Commission's Socrata API (that would make
 # every unrelated PR depend on a third-party API being reachable) — the
 # scheduled refresh workflow (.github/workflows/refresh-data.yml) is the one
@@ -14,14 +14,10 @@ name: la-money-votes CI
 #      tests (Node built-ins only: no npm install, package.json or cache)
 on:
   pull_request:
-    paths:
-      - "la-money-votes/**"
-      - ".github/workflows/ci.yml"
+    branches: [main]
   push:
     branches: [main]
-    paths:
-      - "la-money-votes/**"
-      - ".github/workflows/ci.yml"
+  workflow_dispatch: {}
 
 permissions:
   contents: read
@@ -34,10 +30,13 @@ jobs:
         working-directory: la-money-votes
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0 # compare the candidate to the exact PR base SHA
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
 
@@ -50,6 +49,19 @@ jobs:
       - name: Validate committed data (schema + cross-reference)
         run: python3 scripts/validate_data.py
 
+      - name: Compare published data against PR base
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 scripts/review_refresh.py --base "$BASE_SHA" \
+            --markdown /tmp/ci-review.md --json /tmp/ci-review.json
+
+      - name: Publish data review summary
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: |
+          if [ -f /tmp/ci-review.md ]; then cat /tmp/ci-review.md >> "$GITHUB_STEP_SUMMARY"; fi
+
       - name: Dry-run build_all.py against real registry + record fixtures
         run: |
           python3 scripts/build_all.py \
@@ -57,7 +69,7 @@ jobs:
             --skip-freshness
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
 
@@ -86,8 +98,18 @@ jobs:
 
       - name: Upload build report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ci-build-report
           path: /tmp/ci-build-report.json
+          if-no-files-found: ignore
+
+      - name: Upload data comparison
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ci-data-comparison
+          path: |
+            /tmp/ci-review.json
+            /tmp/ci-review.md
           if-no-files-found: ignore
