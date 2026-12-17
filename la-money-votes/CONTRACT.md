@@ -156,6 +156,35 @@ build," never as "does not exist."
 }
 ```
 
+#### Funding integrity and review comparison (no public shape change)
+
+The builder uses exact cent totals, a deterministic top-30 order (descending
+amount, case-folded donor name, exact donor name), deterministic same-day
+contribution ordering, and the latest known source-reported employer with a
+name tie break. Narrow, filing-verified donor classifications are in
+`scripts/pipeline/donor_types.py`. The `pac` category includes committees.
+
+Build-time and offline committed-data validation require finite contribution
+amounts summing to the published total, valid contribution dates, provenance
+with coherent period bounds, and matching, HTTPS Ethics filing URLs when a
+filing is resolved. Missing links and unknown period bounds without a filing
+are permitted. A late or corrected contribution need not occur within its
+reporting interval. These checks establish consistency, not filing contents.
+
+`review_refresh.py` checks a Git base tree against the candidate and reports
+substantive donor/record/metadata changes without treating retrieval stamps
+as new records. A funding reporting-period advance requires a matching linked
+published contribution or explicit maintainer-verified filing evidence in
+`data/sources/funding_period_attestations.json` (keyed by official ID, with
+`period_end` and `source_url`). That supporting file is separate from the
+frozen public `freshness.json` shape and is never written by the refresh.
+Missing supporting evidence is a CI failure, not an instruction to derive a
+period from the capped donor list. Legally reported corrections and already
+published older periods remain allowed. A changed record review date must
+match the human-authored fixture; failed/skipped builds must retain data and
+freshness claims (except explicit review revocation). The comparison flags
+employer/occupation losses and large donor-list churn for human review.
+
 ### `funding.json` / `record.json` → `source.retrieved_at` and `source.methodology_version`
 
 Two more optional/additive fields on the existing `source` block (both

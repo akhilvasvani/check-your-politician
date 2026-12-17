@@ -211,11 +211,17 @@ occupation or employer — those two fields exist only in the Ethics
 Commission's manual CSV export UI, not its API. `build_funding.py
 --fetch-socrata` therefore writes `employer: null` for every donor, and adds
 a `source_notes` warning to the build report when it does. This is a real
-gap in the public API, not a bug, and it means the currently-committed
-`funding.json` files (built from a manually-downloaded CSV) are richer than
-what an automated refresh alone can produce. See "How refresh PRs are
-reviewed" below — this is exactly the kind of thing a reviewer should look
-for before merging.
+gap in the public API. A manual CSV may contain richer values; the November
+2026 published baseline already has null employer fields. The comparison
+report flags any later loss of previously populated employer or occupation
+information (including donors that disappear from the top 30).
+
+The builder selects the top 30 by descending total, then case-folded name,
+then exact name. Same-date contribution ordering and employer selection are
+also deterministic. Verified committee-name exceptions are kept in
+`la-money-votes/scripts/pipeline/donor_types.py`, with filing links. The
+public API does not expose the filing viewer's contributor type, so other
+name-based classifications remain estimates to review against filings.
 
 ## Refresh schedule
 
@@ -228,22 +234,100 @@ opens or updates a pull request on the `automated/data-refresh` branch
 containing whatever data actually changed, with the full build report embedded 
 in the PR body.
 
+## CI and refresh authentication (maintainer setup)
+
+CI (`.github/workflows/ci.yml`) runs on every pull request into `main`, on
+pushes to `main`, and on manual dispatch; no path filter can leave the
+required job pending on a docs-only PR. The `test` job uses a read-only token,
+fixture tests, offline validation, a PR-base comparison, a non-publishing
+build, and Node tests. No Socrata call is needed to pass CI.
+
+Before merging the workflow change, configure the refresh credential:
+
+1. In GitHub **Settings → Developer settings → GitHub Apps**, create an App
+   owned by you, with webhooks disabled and repository permissions **Contents:
+   Read & write** and **Pull requests: Read & write** only (plus mandatory
+   metadata read access). Do not give it Actions, Workflows, Administration,
+   or bypass permissions. Install it only on `check-your-politician`.
+2. Generate its private key in GitHub and store the PEM in repository
+   **Settings → Secrets and variables → Actions → Secrets** as
+   `REFRESH_APP_PRIVATE_KEY`. Set Actions repository variable
+   `REFRESH_APP_CLIENT_ID` to the App's Client ID. Never commit the key.
+3. In **Settings → Rules → Rulesets** (or the existing `main` branch
+   protection), require PRs and the actual passing `test` check from
+   `la-money-votes CI` (select the check name from a completed run). Keep
+   human review/merge, and do not exempt the App from the rules. Confirm
+   direct pushes to `main` are disabled for the refresh App. If the owner is
+   the sole maintainer, choose a review policy that does not require approving
+   their own PRs; CI must still pass. Do not enable auto-merge for refresh PRs.
+4. After the code PR passes and is merged, run **Refresh la-money-votes data**
+   manually from `main` once. Verify that publication succeeds, the PR is
+   created, and its CI starts without having to authorize the workflow.
+   Confirm the check is attached to the new/current PR head and passes.
+
+The refresh uses a short-lived installation token scoped to the current
+repository; no fallback to `GITHUB_TOKEN` is allowed. Missing credentials or
+failed PR creation fail the scheduled job. GitHub's separate authorization
+of workflow-created PRs is avoided, not the human review of the PR. The
+refresh only executes from `main`; the PR contents are still limited to the
+verified generated outputs. See [GitHub workflow triggers](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+and [App token action](https://github.com/actions/create-github-app-token).
+
 ## How refresh PRs are reviewed
 
-An automated refresh PR is not auto-mergeable. Before merging one, a
-maintainer should:
+A refresh PR is not auto-mergeable. Before merging one, a maintainer should:
 
-1. Read the build report table in the PR body — confirm no official shows
-   `failed`, and understand why any `skipped`/unavailable-source rows exist.
-2. Check the diff for `employer`/`occupation` regressions (see "known
-   limitation" above) — an automated refresh will null these out for any
-   donor whose only source is the live API.
-3. Spot-check a couple of changed dollar amounts or dates against the
-   linked `source_url` before trusting the diff.
-4. Confirm CI (schema validation + tests) passed on the PR.
+1. Read the build report in the PR body: confirm no failed builder and
+   understand any skipped or unavailable-source rows. Confirm the publication
+   was verified for this exact run.
+2. Read the **Published snapshot comparison** in the PR body and CI summary.
+   The `refresh-data-review` / `ci-data-comparison` artifacts have full JSON
+   donor identities, added/removed/changed details, filing links, totals,
+   warnings, matched counts and reporting-period changes. A 20% removal of
+   the displayed list, changed donor types, loss of previously populated
+   employment details, and retrievals that don't advance the reporting
+   period are review warnings, not proof of new fundraising or a reason to
+   silently drop data.
+3. Spot-check changed dates, amounts, contributor types and source links
+   against official filings. A valid URL is not a verification of its content.
+   If a funding reporting period advances beyond any linked displayed donor
+   row, the maintainer must verify the candidate's latest reporting period
+   directly against the uncapped disclosure/filing, then add the exact
+   official ID, `period_end` and linked Ethics filing to
+   `la-money-votes/data/sources/funding_period_attestations.json`. For example
+   (illustrative only; do not copy these values into the file):
 
-Only then merge — Vercel Production picks up the push to `main` and
-redeploys automatically.
+   ```json
+   {
+     "official-id": {
+       "period_end": "2026-06-30",
+       "source_url": "https://ethics.lacity.gov/viewdoc/123456"
+     }
+   }
+   ```
+
+   This explicit, human-authored evidence handles the top-30 display cap;
+   it does not prove complete coverage. Never add an attestation just to
+   turn CI green. A new `reviewed_through` date similarly requires the
+   corresponding curated record fixture to carry the actual review date.
+4. Confirm that the required CI `test` job succeeds on the final PR head.
+   Integrity errors (invalid values, totals, provenance, inconsistent or
+   unsupported freshness claims) fail CI. All nonblocking warnings need
+   maintainer disposition; neither the comparison nor a passing CI can
+   replace the primary-source review.
+
+Locally, after a verified rebuild or on a PR branch (use the exact merge
+base commit, not the moving `main` branch):
+
+```bash
+python3 scripts/review_refresh.py --base <base-commit-sha> \
+  --markdown /tmp/review.md --json /tmp/review.json
+```
+
+The refresh job deliberately uses `--report-only` to permit a PR to be
+opened for review even when source evidence is still missing; required PR CI
+never uses that flag. Only after review and successful CI merge manually.
+Vercel Production picks up the push to `main` and redeploys.
 
 ## Methodology and known limitations
 
