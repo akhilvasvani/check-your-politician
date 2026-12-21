@@ -13,13 +13,11 @@ name: Refresh la-money-votes data
 # trade-off; see the PR body / build report for exactly which officials it
 # affects on a given run.
 #
-# Prerequisite: this workflow's "Open or update data-refresh pull request"
-# step needs the repo setting Settings > Actions > General > Workflow
-# permissions > "Allow GitHub Actions to create and approve pull requests"
-# enabled, in addition to the `pull-requests: write` permission below. If
-# that repo setting is off, peter-evans/create-pull-request fails with
-# "GitHub Actions is not permitted to create or approve pull requests"
-# even though the build itself succeeded — see the diagnostic step after it.
+# Prerequisite: a repository-scoped GitHub App with Contents and Pull
+# requests read/write. Set REFRESH_APP_CLIENT_ID (Actions variable) and
+# REFRESH_APP_PRIVATE_KEY (Actions secret) before merging this workflow.
+# The ordinary GITHUB_TOKEN stays read-only. No fallback: a missing or
+# failed App token must never silently create another CI-blocked PR.
 on:
   schedule:
     # Every Monday at 15:00 UTC. This is 08:00 Pacific during daylight
@@ -29,8 +27,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 # One refresh at a time: every run writes the shared automated/data-refresh
 # branch, so a second run waits for the first instead of racing it. The
@@ -42,6 +39,9 @@ concurrency:
 
 jobs:
   refresh:
+    # The scheduled job is trusted only from main; do not run a manual
+    # refresh on a pull request or other branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -52,7 +52,9 @@ jobs:
       REFRESH_RUN_ID: gh-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Decide whether to run the scheduled refresh
         id: schedule
@@ -75,7 +77,7 @@ jobs:
 
       - name: Set up Python
         if: steps.schedule.outputs.run_refresh == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
 
@@ -117,29 +119,68 @@ jobs:
             --verify-run "$REFRESH_RUN_ID"
           python3 scripts/validate_data.py
 
+      - name: Compare this verified snapshot against checkout
+        id: review
+        if: ${{ !cancelled() && steps.schedule.outputs.run_refresh == 'true' && steps.verify.outcome == 'success' }}
+        run: |
+          # A blocking comparison is surfaced in the PR, whose required CI
+          # must fail until evidence/corrections are supplied. A failed
+          # comparison command itself is not allowed to create a PR.
+          python3 scripts/review_refresh.py --base HEAD --report-only \
+            --markdown /tmp/refresh-review.md --json /tmp/refresh-review.json
+
+      - name: Upload data comparison and build report
+        if: ${{ !cancelled() && steps.schedule.outputs.run_refresh == 'true' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: refresh-data-review
+          path: |
+            /tmp/refresh-review.md
+            /tmp/refresh-review.json
+            la-money-votes/build_report.json
+          if-no-files-found: ignore
+
       - name: Read build summary
         id: summary
-        if: always() && steps.schedule.outputs.run_refresh == 'true'
+        if: ${{ !cancelled() && steps.review.outcome == 'success' }}
         shell: bash
         run: |
+          set -euo pipefail
+          delimiter="REVIEW_$(openssl rand -hex 16)"
           {
-            echo 'body<<BUILD_REPORT_EOF'
-            if [ -f build_report.md ]; then
-              cat build_report.md
-            else
-              echo "(no build_report.md produced)"
-            fi
-            echo 'BUILD_REPORT_EOF'
+            echo "body<<$delimiter"
+            cat build_report.md
+            echo
+            # Keep PR body comfortably below GitHub's body limit; the full
+            # machine-readable comparison is always available as an artifact.
+            python3 - <<'PYREPORT'
+          from pathlib import Path
+          report = Path('/tmp/refresh-review.md').read_text()
+          print(report[:30000])
+          if len(report) > 30000:
+              print('Full comparison: see refresh-data-review artifact.')
+          PYREPORT
+            echo "$delimiter"
           } >> "$GITHUB_OUTPUT"
+
+      - name: Generate repository-scoped refresh App token
+        id: app-token
+        if: ${{ !cancelled() && steps.schedule.outputs.run_refresh == 'true' && steps.verify.outcome == 'success' && steps.review.outcome == 'success' && steps.summary.outcome == 'success' }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.REFRESH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.REFRESH_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
 
       - name: Open or update data-refresh pull request
         id: pr
         # Only this run's verified publication may be proposed.
-        if: ${{ !cancelled() && steps.schedule.outputs.run_refresh == 'true' && steps.verify.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.schedule.outputs.run_refresh == 'true' && steps.verify.outcome == 'success' && steps.review.outcome == 'success' && steps.summary.outcome == 'success' && steps.app-token.outcome == 'success' && steps.app-token.outputs.token != '' }}
         continue-on-error: true # surface the diagnostic below instead of a bare action failure
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           branch: automated/data-refresh
           delete-branch: true
           commit-message: "data: automated refresh from LA Ethics Commission API"
@@ -153,14 +194,10 @@ jobs:
             la-money-votes/data/freshness.json
           labels: automated-data-refresh
 
-      - name: Diagnose PR-creation permission failure
-        if: steps.schedule.outputs.run_refresh == 'true' && steps.pr.outcome == 'failure'
+      - name: Diagnose refresh App or PR-creation failure
+        if: ${{ !cancelled() && (steps.app-token.outcome == 'failure' || steps.pr.outcome == 'failure' || (steps.app-token.outcome == 'success' && steps.pr.outcome == 'skipped')) }}
         run: |
-          echo "::error::Could not open/update the data-refresh PR. This is almost" \
-               "always a repo setting, not a code bug: enable Settings > Actions >" \
-               "General > Workflow permissions > 'Allow GitHub Actions to create" \
-               "and approve pull requests' (in addition to this workflow's own" \
-               "'permissions: pull-requests: write'), then re-run this workflow."
+          echo "::error::Refresh PR was not opened/updated. Check the App's installation, contents/pull requests permissions, REFRESH_APP_CLIENT_ID variable, REFRESH_APP_PRIVATE_KEY secret and branch rules. No GITHUB_TOKEN fallback is used."
           exit 1
 
       - name: Fail the job if the build itself failed

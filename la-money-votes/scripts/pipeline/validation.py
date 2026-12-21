@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
-from urllib.parse import urlparse
+from decimal import Decimal
+from . import donor_types
+from urllib.parse import parse_qs, urlparse
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 COUNCIL_FILE_RE = re.compile(r"^\d{2}-\d{4}(?:-S\d+)?$")
@@ -75,6 +77,29 @@ def is_valid_url(value, allowed_domains=None) -> bool:
     return True
 
 
+def is_ethics_filing_url(value):
+    """Check the official legacy and current item-level filing URL shapes.
+
+    This is an offline syntax/source check, not proof of the filing contents.
+    The Ethics Commission redirects legacy /view/?document_id= links to
+    /viewdoc/<id> on its new domain.
+    """
+    if not is_valid_url(value, {"ethics.lacity.org", "ethics.lacity.gov"}):
+        return False
+    try:
+        u = urlparse(value)
+        if u.hostname not in {"ethics.lacity.org", "ethics.lacity.gov"} or u.username or u.password or u.port not in (None, 443):
+            return False
+        if u.scheme != "https":
+            return False
+        if re.fullmatch(r"/viewdoc/[0-9]+/?", u.path):
+            return True
+        ids = parse_qs(u.query).get("document_id", [])
+        return u.path.rstrip("/") == "/view" and len(ids) == 1 and bool(re.fullmatch(r"[0-9]+", ids[0]))
+    except ValueError:
+        return False
+
+
 def is_valid_amount(value) -> bool:
     """True for a finite number (int or float), not a string.
 
@@ -93,6 +118,83 @@ def is_valid_amount(value) -> bool:
     if value != value or value in (float("inf"), float("-inf")):  # NaN/inf guard
         return False
     return True
+
+
+def funding_donor_problems(donors, where):
+    """Cross-field funding checks shared by the builder and offline CI.
+
+    Missing filing links and missing period bounds are permitted by the
+    existing contract. If a link is supplied it must be from an allowed
+    source and agree with the contribution's provenance. A reporting period
+    is a disclosure interval, not necessarily the contribution date (late
+    reports/corrections are legitimate).
+    """
+    problems = []
+    if not isinstance(donors, list):
+        return [f"{where}: donors must be a list"]
+    names = set()
+    for i, donor in enumerate(donors):
+        if not isinstance(donor, dict):
+            problems.append(f"{where}: donor {i} is not an object")
+            continue
+        name = donor.get("name")
+        at = f"{where}: donor {name!r}"
+        if not isinstance(name, str) or not name.strip():
+            problems.append(f"{at}: missing donor name")
+        elif name in names:
+            problems.append(f"{at}: duplicate donor name")
+        else:
+            names.add(name)
+            expected = donor_types.verified_type(name)
+            if expected is not None and donor.get("type") != expected:
+                problems.append(f"{at}: verified donor type must be {expected!r}")
+        total = donor.get("total")
+        if not is_valid_amount(total):
+            problems.append(f"{at}: invalid total {total!r}")
+        contributions = donor.get("contributions")
+        if not isinstance(contributions, list):
+            problems.append(f"{at}: contributions must be a list")
+            continue
+        amounts = []
+        for j, contribution in enumerate(contributions):
+            part = f"{at}, contribution {j}"
+            if not isinstance(contribution, dict):
+                problems.append(f"{part}: not an object")
+                continue
+            amount = contribution.get("amount")
+            if not is_valid_amount(amount):
+                problems.append(f"{part}: invalid contribution amount {amount!r}")
+            else:
+                amounts.append(Decimal(str(amount)))
+            day = contribution.get("date")
+            if not is_valid_date(day):
+                problems.append(f"{part}: invalid contribution date {day!r}")
+            url = contribution.get("source_url")
+            if url is not None and not is_ethics_filing_url(url):
+                problems.append(f"{part}: untrusted source_url {url!r}")
+            provenance = contribution.get("provenance")
+            if not isinstance(provenance, dict):
+                problems.append(f"{part}: missing provenance")
+                continue
+            if provenance.get("source_url") != url:
+                problems.append(f"{part}: source_url differs from provenance.source_url")
+            if not is_valid_date(provenance.get("retrieved_at")):
+                problems.append(f"{part}: invalid provenance retrieval date")
+            period = provenance.get("reporting_period")
+            if not isinstance(period, dict):
+                problems.append(f"{part}: missing reporting_period")
+                continue
+            start, end = period.get("from"), period.get("to")
+            for bound, val in (("from", start), ("to", end)):
+                if val is not None and not is_valid_date(val):
+                    problems.append(f"{part}: invalid reporting_period.{bound} {val!r}")
+            if is_valid_date(start) and is_valid_date(end) and start > end:
+                problems.append(f"{part}: reporting_period.from is later than to")
+            if url and (not is_valid_date(start) or not is_valid_date(end) or not provenance.get("record_id")):
+                problems.append(f"{part}: linked filing requires committee ID and both reporting period dates")
+        if is_valid_amount(total) and len(amounts) == len(contributions) and sum(amounts, Decimal(0)) != Decimal(str(total)):
+            problems.append(f"{at}: total {total!r} does not equal the sum of contributions")
+    return problems
 
 
 def is_valid_record_id(value: str) -> bool:

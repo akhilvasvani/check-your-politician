@@ -40,10 +40,11 @@ import json
 import re
 import sys
 from datetime import date, datetime
+from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pipeline import atomic_io, provenance as prov, registry as reg, schemas, socrata, validation
+from pipeline import atomic_io, donor_types, provenance as prov, registry as reg, schemas, socrata, validation
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CSV = ROOT / "data" / "raw" / "contributions.csv"
@@ -111,6 +112,8 @@ def parse_amount(raw):
         value = round(float(cleaned), 2)
     except ValueError:
         return None
+    if not validation.is_valid_amount(value):
+        return None
     return int(value) if value == int(value) else value
 
 
@@ -129,6 +132,9 @@ def parse_date(raw):
 
 
 def infer_donor_type(name, has_occupation_or_employer):
+    verified = donor_types.verified_type(name)
+    if verified is not None:
+        return verified
     if PAC_PATTERN.search(name):
         return "pac"
     if not has_occupation_or_employer and BUSINESS_PATTERN.search(name):
@@ -266,12 +272,12 @@ def build_donors(rows, statement_links=None, retrieved_at=None, methodology_vers
 
     donors = []
     for name, entries in grouped.items():
-        total = 0
+        total = Decimal(0)
         contributions = []
-        employer = None
+        employers = []
         has_occupation_or_employer = False
         for row, amount in entries:
-            total += amount
+            total += Decimal(str(amount))
             contrib_date = parse_date(row.get(COL_DATE))
             entry = {"date": contrib_date, "amount": amount}
             link_key = (
@@ -298,22 +304,27 @@ def build_donors(rows, statement_links=None, retrieved_at=None, methodology_vers
             row_employer = clean_field(row.get(COL_EMPLOYER))
             if occupation or row_employer:
                 has_occupation_or_employer = True
-            if row_employer and not employer:
-                employer = row_employer
+            if row_employer:
+                employers.append((contrib_date or "", row_employer))
 
-        contributions.sort(key=lambda c: c["date"] or "")
+        # Choose the latest source-reported employer, breaking same-date
+        # ties by name. Missing employers never replace a known one.
+        employer = max(employers, key=lambda e: (e[0], e[1].casefold(), e[1]))[1] if employers else None
+        # Same-day entries also need an order independent of incoming rows.
+        contributions.sort(key=lambda c: (c["date"] or "", json.dumps(c, sort_keys=True)))
         total = round(total, 2)
         donors.append(
             {
                 "name": name,
                 "type": infer_donor_type(name, has_occupation_or_employer),
-                "total": int(total) if total == int(total) else total,
+                "total": int(total) if total == int(total) else float(total),
                 "employer": employer,
                 "contributions": contributions,
             }
         )
 
-    donors.sort(key=lambda d: d["total"], reverse=True)
+    # Exact-name tiebreaker after casefold also handles case-only variants.
+    donors.sort(key=lambda d: (-d["total"], d["name"].casefold(), d["name"]))
     return donors[:TOP_N_DONORS]
 
 
@@ -406,19 +417,7 @@ def build_funding_for_official(official, rows_by_official, sources_registry, sta
     payload = build_funding_payload(official, rows, entry, statement_links, today, retrieved_at, source_notes)
 
     problems.extend(validation.validate_schema(payload, schemas.get("funding")))
-    for donor in payload["donors"]:
-        if not validation.is_valid_amount(donor["total"]):
-            problems.append(f"{official_id}: donor '{donor['name']}' has invalid total {donor['total']!r}")
-        for c in donor["contributions"]:
-            if c["date"] and not validation.is_valid_date(c["date"]):
-                problems.append(f"{official_id}: donor '{donor['name']}' has invalid contribution date {c['date']!r}")
-            if not validation.is_valid_amount(c["amount"]):
-                problems.append(f"{official_id}: donor '{donor['name']}' has invalid contribution amount {c['amount']!r}")
-            if c.get("source_url") and not validation.is_valid_url(c["source_url"], validation.ALLOWED_SOURCE_DOMAINS):
-                problems.append(f"{official_id}: donor '{donor['name']}' has an untrusted source_url {c['source_url']!r}")
-    dupe_names = validation.find_duplicates(payload["donors"], key_fn=lambda d: d["name"])
-    for name in dupe_names:
-        problems.append(f"{official_id}: duplicate donor name '{name}' in output")
+    problems.extend(validation.funding_donor_problems(payload["donors"], official_id))
 
     # out_root: where per-official outputs go (default: the published
     # data/officials). build_all.py passes a staging directory instead.

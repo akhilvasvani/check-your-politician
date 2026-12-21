@@ -390,15 +390,12 @@ def funding_payload_problems(official_id, funding) -> list:
     """Schema and semantic checks for one parsed funding.json (shared by
     validate_all() and the build-time snapshot check)."""
     problems = [f"{official_id}/funding.json: {p}" for p in validation.validate_schema(funding, schemas.get("funding"))]
-    payload_id = (funding.get("official") or {}).get("id") if isinstance(funding, dict) else None
-    if isinstance(funding, dict) and isinstance(funding.get("official"), dict) and payload_id != official_id:
-        problems.append(f"{official_id}/funding.json: official.id {payload_id!r} does not match the official {official_id!r}")
-    dupes = validation.find_duplicates(funding.get("donors", []), key_fn=lambda d: d["name"])
-    problems.extend(f"{official_id}/funding.json: duplicate donor '{d}'" for d in dupes)
-    for donor in funding.get("donors", []):
-        for c in donor.get("contributions", []):
-            if c.get("source_url") and not validation.is_valid_url(c["source_url"], validation.ALLOWED_SOURCE_DOMAINS):
-                problems.append(f"{official_id}/funding.json: donor '{donor['name']}' has an untrusted source_url")
+    if not isinstance(funding, dict):
+        return problems
+    official = funding.get("official")
+    if isinstance(official, dict) and official.get("id") != official_id:
+        problems.append(f"{official_id}/funding.json: official.id {official.get('id')!r} does not match the official {official_id!r}")
+    problems.extend(validation.funding_donor_problems(funding.get("donors"), f"{official_id}/funding.json"))
     return problems
 
 
