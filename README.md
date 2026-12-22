@@ -221,6 +221,18 @@ also deterministic. Verified committee-name exceptions are kept in
 public API does not expose the filing viewer's contributor type, so other
 name-based classifications remain estimates to review against filings.
 
+Continuing-officeholder filing-category corrections live in the profile's
+`donor_type_attestations` in `data/sources/registry.json`. Newly reviewed
+corrections require an exact match of the donor's complete contribution
+multiset (date, amount, committee ID, period and filing ID); changed evidence
+requires renewed review rather than silently reusing the correction.
+The December source review also records both observations of McOsker filing
+[137788](https://ethics.lacity.gov/viewdoc/137788): an earlier data response
+returned Bass document 133962, while the December 22 UTC recheck returned
+the expected McOsker committee and period. The cause is unknown. The
+builder restores the link only for the name-qualified reviewed statement;
+recheck the live filing when reviewing the replacement refresh.
+
 ## Refresh schedule
 
 `.github/workflows/refresh-data.yml` checks every Monday at 15:00 UTC and 
