@@ -62,7 +62,7 @@
   // funding.json payload. Returns null (not zeros) when donors can't be read,
   // so the tooltip can say "Funding data unavailable" instead of "$0".
   function summarizeFunding(funding) {
-    if (!funding || !Array.isArray(funding.donors)) return null;
+    if (!funding || (funding.source && funding.source.availability) || !Array.isArray(funding.donors)) return null;
     var donors = funding.donors;
     var total = 0;
     var top = null;
@@ -78,6 +78,11 @@
     var parts = [];
     parts.push('<div class="citymap-tip-name">' + escapeHtml(entry.name) + '</div>');
     parts.push('<div class="citymap-tip-title">' + escapeHtml(entry.title) + '</div>');
+    if (entry.vacant) {
+      parts.push('<div class="citymap-tip-funding">Temporary caretaker: ' + escapeHtml(entry.caretaker) + ' (District 11). No elected representative.</div>');
+      parts.push('<div class="citymap-tip-cta">District information &rarr;</div>');
+      return parts.join('');
+    }
     if (entry.party) {
       parts.push('<div class="citymap-tip-party">Party: ' + escapeHtml(entry.party) + '</div>');
     }
@@ -85,7 +90,7 @@
       parts.push(
         '<div class="citymap-tip-funding">' +
           escapeHtml(formatMoney(entry.summary.total)) +
-          ' raised &middot; ' +
+          ' among displayed donors &middot; ' +
           entry.summary.donorCount +
           ' donor' + (entry.summary.donorCount === 1 ? '' : 's') +
           '</div>'
@@ -110,8 +115,13 @@
     var ariaLabel = isMayor
       ? entry.name + ', Mayor of Los Angeles'
       : entry.name + ', LA City Council District ' + entry.district + ' — view profile';
+    if (entry.vacant) {
+      cls += ' citymap-marker-vacant';
+      ariaLabel = 'District ' + entry.district + ' vacant; district information';
+    }
+    var href = entry.vacant ? entry.url : 'official.html?id=' + encodeURIComponent(entry.officialId);
     var html =
-      '<a href="official.html?id=' + encodeURIComponent(entry.officialId) + '" class="' + cls + '" ' +
+      '<a href="' + escapeHtml(href) + '" class="' + cls + '" ' +
       'aria-label="' + escapeHtml(ariaLabel) + '" data-official-id="' + escapeHtml(entry.officialId) + '">' +
       '<span aria-hidden="true">' + label + '</span></a>';
 
@@ -163,7 +173,7 @@
 
     // Funding summaries are best-effort: a missing/failed fetch for one
     // official must not block the map or any other official's tooltip.
-    var allIds = districts.districts.map(function (d) { return d.official_id; }).concat([districts.mayor.official_id]);
+    var allIds = districts.districts.map(function (d) { return d.official_id; }).concat([districts.mayor.official_id]).filter(Boolean);
     var summaries = {};
     await Promise.all(
       allIds.map(function (id) {
@@ -273,11 +283,15 @@
 
     districts.districts.forEach(function (d) {
       var o = officialsById[d.official_id] || {};
+      var vacant = d.status === 'vacant';
       wireEntry({
         officialId: d.official_id,
         role: 'council',
         district: d.district,
-        name: o.name || 'District ' + d.district,
+        name: vacant ? 'Vacant' : (o.name || 'District ' + d.district),
+        vacant: vacant,
+        caretaker: vacant ? officialsById[d.caretaker.official_id].name : null,
+        url: d.official_url,
         title: 'LA City Council District ' + d.district,
         party: o.party && o.party.affiliation,
         center: d.center,

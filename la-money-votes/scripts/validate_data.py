@@ -417,6 +417,55 @@ def record_payload_problems(official_id, record) -> list:
     return problems
 
 
+def roster_problems(officials, districts, registry):
+    """Current seats are not interchangeable with person/office profiles."""
+    problems = validation.validate_schema(districts, schemas.load_schema("districts.schema.json"))
+    by_id = {o["id"]: o for o in officials}
+    current = {o["id"] for o in officials if o.get("status") != "former"}
+    seats = districts.get("districts", [])
+    if sorted(d.get("district") for d in seats) != list(range(1, 16)):
+        problems.append("roster must contain exactly districts 1 through 15")
+    seen = set()
+    for seat in [districts.get("mayor", {}), *seats]:
+        oid = seat.get("official_id")
+        if seat.get("status") == "vacant":
+            caretaker = seat.get("caretaker") or {}
+            if oid is not None or not seat.get("district"):
+                problems.append("vacant council seat must not have an elected official id")
+            if caretaker.get("official_id") not in current or caretaker.get("official_id") == oid:
+                problems.append("vacancy caretaker must be a distinct current official")
+            if not validation.is_valid_url(caretaker.get("source_url"), validation.ALLOWED_SOURCE_DOMAINS):
+                problems.append("vacancy caretaker needs an official source")
+            continue
+        if oid not in current or oid in seen:
+            problems.append(f"seat points to unknown, former or duplicated current official: {oid}")
+        else:
+            expected = "Mayor" if seat.get("role") == "mayor" else f"LA City Council District {seat.get('district')}"
+            if by_id[oid]["office"] != expected:
+                problems.append(f"{oid}: seat and office differ")
+        seen.add(oid)
+    if seen != current:
+        problems.append("current seat IDs do not match current profiles")
+    for o in officials:
+        if o.get("status") == "former" and not validation.is_valid_date(o.get("left_office_on")):
+            problems.append(f"{o['id']}: former profile requires departure date")
+        if o.get("term_start") and (not validation.is_valid_date(o["term_start"]) or not validation.is_valid_date(o.get("term_expires")) or o["term_start"] >= o["term_expires"]):
+            problems.append(f"{o['id']}: invalid term dates")
+        if o.get("status") and not validation.is_valid_url(o.get("office_source"), validation.ALLOWED_SOURCE_DOMAINS):
+            problems.append(f"{o['id']}: roster source is missing or untrusted")
+        f = registry["officials"].get(o["id"], {}).get("funding", {})
+        if f.get("committee_mapping_status") == "verified":
+            if not f.get("committee_ids") or set(f["committee_ids"]) != set(f.get("committees", [])) or not validation.is_valid_url(f.get("committee_mapping_source"), validation.ALLOWED_SOURCE_DOMAINS):
+                problems.append(f"{o['id']}: verified committee names, IDs and official source must agree")
+    return problems
+
+
+def funding_identity_problems(official, funding):
+    identity = funding.get("official", {}) if isinstance(funding, dict) else {}
+    return [f"{official['id']}: funding identity {field} differs from index"
+            for field in ("name", "office") if field in official and identity.get(field) != official[field]]
+
+
 def validate_all() -> list:
     problems = []
 
@@ -436,6 +485,7 @@ def validate_all() -> list:
         f"registry.json: {p}" for p in validation.validate_schema(sources_registry, schemas.get("sources_registry"))
     )
     problems.extend(reg.validate_cross_reference(officials, sources_registry))
+    problems.extend(roster_problems(officials, json.loads((ROOT / "data/districts.json").read_text()), sources_registry))
 
     for official in officials:
         official_id = official.get("id")
@@ -447,6 +497,7 @@ def validate_all() -> list:
         else:
             funding = json.loads(funding_path.read_text())
             problems.extend(funding_payload_problems(official_id, funding))
+            problems.extend(funding_identity_problems(official, funding))
 
         if not record_path.exists():
             problems.append(f"{official_id}: missing record.json")
@@ -516,6 +567,7 @@ def validate_snapshot(officials, effective_paths, freshness) -> list:
     for (official_id, dataset), data in sorted(payloads.items()):
         if dataset == "funding":
             problems.extend(funding_payload_problems(official_id, data))
+            problems.extend(funding_identity_problems(next(o for o in officials if o["id"] == official_id), data))
         else:
             problems.extend(record_payload_problems(official_id, data))
     problems.extend(validate_freshness(freshness, reg.official_ids(officials), require_all=True))

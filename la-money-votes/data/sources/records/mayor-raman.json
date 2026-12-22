@@ -1,0 +1,24 @@
+{
+  "official_id": "mayor-raman",
+  "items": [
+    {
+      "council_file": "ED-1",
+      "title": "El Ni\u00f1o Storm Readiness and Departmental Response",
+      "role": "proposed",
+      "date": "2026-12-14",
+      "outcome": "passed",
+      "term": "current",
+      "source_url": "https://mayor.lacity.gov/sites/g/files/wph2581/files/2026-12/Executive%20Directive%20No.%201%20-%20El%20Ni%C3%B1o%20Storm%20Readiness%20and%20Departmental%20Response.pdf"
+    },
+    {
+      "council_file": "ED-2",
+      "title": "Expanding and Streamlining Tree Planting",
+      "role": "proposed",
+      "date": "2026-12-14",
+      "outcome": "passed",
+      "term": "current",
+      "source_url": "https://mayor.lacity.gov/sites/g/files/wph2581/files/2026-12/Executive%20Directive%20No.%202%20-%20Expanding%20and%20Streamlining%20Tree%20Planting.pdf"
+    }
+  ],
+  "reviewed_through": null
+}

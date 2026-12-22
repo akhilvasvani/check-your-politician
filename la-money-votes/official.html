@@ -12,6 +12,7 @@
     <a href="index.html">&larr; Back</a>
     <h1 id="official-name">Loading&hellip;</h1>
     <p id="official-office"></p>
+    <p id="official-status"></p>
     <p id="official-party" class="official-party" hidden></p>
     <div id="reelection-banner" class="reelection-banner" hidden></div>
   </header>
@@ -31,12 +32,14 @@
       <h2>Funding</h2>
       <p id="funding-stats" class="funding-stats"></p>
 
+      <div id="funding-details">
+      <p class="source-note">Donor categories are name-based estimates unless checked against a filing. Employer and occupation are shown when supplied by the source.</p>
       <h3 class="treemap-heading">Donor Contribution Map</h3>
       <p class="treemap-caption" id="donor-treemap-caption"></p>
       <div class="treemap-legend">
         <span class="treemap-legend-item"><span class="treemap-legend-swatch treemap-legend-swatch-individual" aria-hidden="true"></span> Individual</span>
         <span class="treemap-legend-item"><span class="treemap-legend-swatch treemap-legend-swatch-pac" aria-hidden="true"></span> PAC</span>
-        <span class="treemap-legend-item"><span class="treemap-legend-swatch treemap-legend-swatch-business" aria-hidden="true"></span> Business</span>
+        <span class="treemap-legend-item"><span class="treemap-legend-swatch treemap-legend-swatch-business" aria-hidden="true"></span> Business / other organization</span>
         <span class="treemap-legend-item"><span class="treemap-legend-swatch treemap-legend-swatch-unknown" aria-hidden="true"></span> Unknown / unclassified</span>
       </div>
       <div id="donor-treemap" class="treemap-grid" hidden></div>
@@ -79,6 +82,7 @@
         </table>
       </div>
       <p class="record-empty" id="donor-empty" hidden>No donors match this filter.</p>
+      </div>
       <p class="source-note" id="funding-source" hidden></p>
       <div class="source-note freshness-note" id="funding-freshness" role="group" aria-label="Funding data updates" hidden></div>
     </section>
@@ -117,6 +121,7 @@
 
     <section id="record-section">
       <h2>Voting &amp; Proposal Record</h2>
+      <p id="record-coverage"></p>
 
       <div class="record-filters" role="group" aria-label="Filter by role">
         <button type="button" class="filter-btn active" data-filter="all">All</button>
@@ -126,7 +131,7 @@
       </div>
 
       <div class="record-term">
-        <h3>Current Term</h3>
+        <h3 id="record-current-heading">Current Term</h3>
         <div class="table-scroll">
           <table class="record-table" id="record-table-current">
             <thead>

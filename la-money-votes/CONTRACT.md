@@ -377,7 +377,7 @@ Warning codes (funding may use all; record only `SOURCE_UNAVAILABLE`,
 - `ZERO_ITEMS` — the published file has zero donors/items.
 - `LATEST_REPORTING_PERIOD_UNKNOWN` — present exactly when `latest_reporting_period_end` is `null`.
 - `REVIEW_DATE_MISSING` — present exactly when `reviewed_through` is `null`.
-- `EMPLOYER_OCCUPATION_UNAVAILABLE` — `source_type` is `automated_api`, which lacks employer/occupation.
+- `EMPLOYER_OCCUPATION_UNAVAILABLE` — API source rows used by that build contained no nonblank employer or occupation; older snapshots may carry the earlier API limitation warning.
 
 There is deliberately **no** stale flag and no count-drop code: staleness
 thresholds and the "Update information unavailable." fallback belong to the
@@ -652,3 +652,35 @@ field blank. This keeps `party` fully additive: a consumer that only reads
 Everyone commits only to their own files. Zero merge conflicts possible. The
 shared `scripts/pipeline/` module is the one deliberate exception to that
 rule — see the row above.
+
+
+## Officeholder identity and seat status (December 2026)
+
+`officials.json` contains stable person-and-office profile IDs, including
+former officeholders. Never repurpose an existing ID for a successor.
+`status` is `current` or `former`; legacy entries without a status are current.
+`left_office_on` records the transition date, not an inclusive last day.
+`term_start` and `term_expires` record the City's stated dates, and
+`office_source` links the official roster or election record. `districts.json`
+maps current seats to current IDs; a vacant council seat has
+`official_id: null`, `status: "vacant"` and official caretaker evidence.
+The caretaker's ID continues to identify their elected office, not the vacant
+seat. The map must not fetch a vacancy's funding or attribute the caretaker's
+donations to it. Archive profiles keep historical records and campaign
+committee mappings; their last-term items retain the existing `term: "current"`
+encoding for compatibility and render as the last term in that office.
+Default CLI refreshes target current profiles only. An explicit former-ID
+refresh is allowed for reviewed amendments. Historical data and freshness
+claims are carried forward verbatim during a default refresh.
+
+For verified candidate mappings, registry funding `committee_ids` maps
+exact candidate committee names to official IDs and
+`committee_mapping_source` identifies the official dataset; a build fails
+rather than accepting a partial or mismatched mapping. The initial election
+campaign uses the existing election metadata with `campaign_kind: "initial"`
+so the UI does not label the first election re-election. An optional
+`result_source` cites the certified outcome.
+Per-profile `donor_type_attestations` cite filing categories checked against the donor, date, amount, campaign and disclosure period. `unknown` is used for conflicting filing categories and requires linked evidence. `business` also covers other non-individual entities; the source category does not always establish a legal business form. Optional donor `occupation` and existing `employer` are source-reported
+fields, not guessed. The public API provides `con_occp` and `con_empr`;
+some source rows lack them. Explicit fixture item URLs are accepted only
+under the existing official-domain source policy.

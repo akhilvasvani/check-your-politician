@@ -148,6 +148,11 @@ def funding_donor_problems(donors, where):
             expected = donor_types.verified_type(name)
             if expected is not None and donor.get("type") != expected:
                 problems.append(f"{at}: verified donor type must be {expected!r}")
+        for url in donor.get("type_sources", []):
+            if not is_ethics_filing_url(url):
+                problems.append(f"{at}: untrusted donor type source {url!r}")
+        if donor.get("type") == "unknown" and not donor.get("type_sources"):
+            problems.append(f"{at}: unknown classification requires source evidence")
         total = donor.get("total")
         if not is_valid_amount(total):
             problems.append(f"{at}: invalid total {total!r}")

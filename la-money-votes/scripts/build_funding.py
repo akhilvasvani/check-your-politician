@@ -143,19 +143,16 @@ def infer_donor_type(name, has_occupation_or_employer):
 
 
 def normalize_api_row(row: dict) -> dict:
-    """Map one m6g2-gc6c Socrata JSON record to the CSV column-name shape.
+    """Map official Socrata fields to the CSV column names.
 
-    The Socrata contributions dataset does not expose occupation/employer
-    (Schedule A itemized detail only breaks those out in the full paper
-    filing, not this rolled-up dataset) — those two columns are left absent
-    rather than guessed. This is a known, documented gap, not a bug: see
-    README "Source policy / known limitations".
+    The December 2026 API exposes con_occp and con_empr. Missing values
+    stay null; do not discard values supplied in the response.
     """
     return {
         COL_DATE: row.get("con_date"),
         COL_CONTRIBUTOR: row.get("con_name"),
-        COL_OCCUPATION: None,
-        COL_EMPLOYER: None,
+        COL_OCCUPATION: row.get("con_occp"),
+        COL_EMPLOYER: row.get("con_empr"),
         COL_COMMITTEE: row.get("cmt_nm"),
         COL_COMMITTEE_ID: row.get("cmt_id"),
         COL_PERIOD_BEG: row.get("per_beg_date"),
@@ -172,6 +169,7 @@ def normalize_api_statement(row: dict) -> dict:
         link = link.get("url")
     return {
         "cmt_id": row.get("cmt_id"),
+        "cmt_name": row.get("cmt_name"),
         "period_from_date": row.get("period_from_date"),
         "period_to_date": row.get("period_to_date"),
         "stmt_link": link,
@@ -191,7 +189,8 @@ def load_statement_links_from_csv(csv_path: Path):
             )
             link = (row.get("stmt_link") or "").strip()
             if all(key) and link:
-                lookup.setdefault(key, link)
+                name = (row.get("cmt_name") or "").strip().casefold()
+                lookup.setdefault((*key, name) if name else key, link)
     return lookup
 
 
@@ -206,7 +205,8 @@ def load_statement_links_from_rows(rows):
         )
         link = (norm["stmt_link"] or "").strip() if norm["stmt_link"] else ""
         if all(key) and link:
-            lookup.setdefault(key, link)
+            name = (norm.get("cmt_name") or "").strip().casefold()
+            lookup.setdefault((*key, name) if name else key, link)
     return lookup
 
 
@@ -248,18 +248,12 @@ def load_rows_by_official_from_api(committees_by_official: dict, use_cache_only:
 def build_donors(rows, statement_links=None, retrieved_at=None, methodology_version=None, source_name=None, source_notes=None):
     statement_links = statement_links or {}
     grouped = {}
-    # normalize_api_row() leaves COL_OCCUPATION/COL_EMPLOYER unset (the public
-    # Socrata dataset does not expose them); flag that gap once per call
-    # rather than silently writing every donor's employer as null with no
-    # explanation. CSV-sourced rows always carry these two columns (even if
-    # sometimes blank per-row), so this only fires for --fetch-socrata runs.
+    # Source responses without these optional fields need an explicit warning.
     if source_notes is not None and rows and all(
         row.get(COL_OCCUPATION) is None and row.get(COL_EMPLOYER) is None for row in rows
     ):
         source_notes.append(
-            "employer/occupation not available from the automated Socrata fetch "
-            "(the public API dataset does not expose them); only present when "
-            "built from a manually-downloaded CSV export via --csv-path"
+            "employer/occupation not present in the source rows used for this build"
         )
     for row in rows:
         if (row.get(COL_TYPE) or "").strip().lower() not in DONOR_CONTRIBUTION_TYPES:
@@ -275,6 +269,7 @@ def build_donors(rows, statement_links=None, retrieved_at=None, methodology_vers
         total = Decimal(0)
         contributions = []
         employers = []
+        occupations = []
         has_occupation_or_employer = False
         for row, amount in entries:
             total += Decimal(str(amount))
@@ -285,7 +280,16 @@ def build_donors(rows, statement_links=None, retrieved_at=None, methodology_vers
                 parse_date(row.get(COL_PERIOD_BEG)) or "",
                 parse_date(row.get(COL_PERIOD_END)) or "",
             )
-            source_url = statement_links.get(link_key)
+            name_key = (row.get(COL_COMMITTEE) or "").strip().casefold()
+            source_url = statement_links.get((*link_key, name_key), statement_links.get(link_key))
+            # The official statements dataset currently links this McOsker
+            # reporting period to a different candidate (Bass). Do not
+            # advertise a filing that cannot support the contribution.
+            if link_key == ("1477992", "2025-07-01", "2025-12-31") and source_url and ("document_id=137788" in source_url or source_url.endswith("/137788")):
+                source_url = None
+                warning = "McOsker 2025-12-31 filing link resolves to a different committee; source link omitted pending correction"
+                if source_notes is not None and warning not in source_notes:
+                    source_notes.append(warning)
             if source_url:
                 entry["source_url"] = source_url
             entry["provenance"] = prov.make_provenance(
@@ -304,12 +308,15 @@ def build_donors(rows, statement_links=None, retrieved_at=None, methodology_vers
             row_employer = clean_field(row.get(COL_EMPLOYER))
             if occupation or row_employer:
                 has_occupation_or_employer = True
+            if occupation:
+                occupations.append((contrib_date or "", occupation))
             if row_employer:
                 employers.append((contrib_date or "", row_employer))
 
         # Choose the latest source-reported employer, breaking same-date
         # ties by name. Missing employers never replace a known one.
         employer = max(employers, key=lambda e: (e[0], e[1].casefold(), e[1]))[1] if employers else None
+        occupation = max(occupations, key=lambda e: (e[0], e[1].casefold(), e[1]))[1] if occupations else None
         # Same-day entries also need an order independent of incoming rows.
         contributions.sort(key=lambda c: (c["date"] or "", json.dumps(c, sort_keys=True)))
         total = round(total, 2)
@@ -319,6 +326,7 @@ def build_donors(rows, statement_links=None, retrieved_at=None, methodology_vers
                 "type": infer_donor_type(name, has_occupation_or_employer),
                 "total": int(total) if total == int(total) else float(total),
                 "employer": employer,
+                **({"occupation": occupation} if occupation else {}),
                 "contributions": contributions,
             }
         )
@@ -377,12 +385,17 @@ def build_funding_payload(official, rows, entry, statement_links, today, retriev
         "methodology_version": prov.METHODOLOGY_VERSION,
     }
 
+    election = build_reelection(official_id, committee_names, rows, election_result, today)
+    if entry["funding"].get("campaign_kind") == "initial":
+        election["campaign_kind"] = "initial"
+    if entry["funding"].get("election_result_source"):
+        election["result_source"] = entry["funding"]["election_result_source"]
     payload = {
         "official": {
             "id": official_id,
             "name": official.get("name"),
             "office": official.get("office"),
-            "reelection": build_reelection(official_id, committee_names, rows, election_result, today),
+            "reelection": election,
         },
         "source": source_block,
         "donors": build_donors(
@@ -394,6 +407,15 @@ def build_funding_payload(official, rows, entry, statement_links, today, retriev
             source_notes=source_notes,
         ),
     }
+    # Filing reviewer attestations are scoped to one person/office profile.
+    # Do not infer type from a conflicting filing or transfer attestations
+    # to a different campaign solely because a donor name is the same.
+    verified = entry["funding"].get("donor_type_attestations", {})
+    for donor in payload["donors"]:
+        attestation = verified.get(donor["name"])
+        if attestation:
+            donor["type"] = attestation["type"]
+            donor["type_sources"] = attestation["sources"]
     return payload
 
 
@@ -414,6 +436,15 @@ def build_funding_for_official(official, rows_by_official, sources_registry, sta
         return "failed", 0, [str(exc)], source_notes
 
     rows = rows_by_official.get(official_id, [])
+    funding_config = entry["funding"]
+    if funding_config.get("committee_mapping_status") == "pending":
+        return "failed", 0, ["candidate committee mapping not verified"], source_notes
+    expected_ids = funding_config.get("committee_ids")
+    if expected_ids:
+        observed = {(row.get(COL_COMMITTEE) or "").strip().casefold(): str(row.get(COL_COMMITTEE_ID) or "") for row in rows}
+        expected = {name.casefold(): str(cid) for name, cid in expected_ids.items()}
+        if set(observed) != set(expected) or any(str(row.get(COL_COMMITTEE_ID) or "") != expected.get((row.get(COL_COMMITTEE) or "").strip().casefold()) for row in rows):
+            return "failed", 0, ["source rows do not cover the verified committee names and IDs"], source_notes
     payload = build_funding_payload(official, rows, entry, statement_links, today, retrieved_at, source_notes)
 
     problems.extend(validation.validate_schema(payload, schemas.get("funding")))
@@ -487,7 +518,7 @@ def main() -> None:
         rows_by_official = load_rows_by_official_from_csv(csv_path, committees_by_official)
         statement_links = load_statement_links_from_csv(Path(args.statements_csv))
 
-    target_ids = set(args.official) if args.official else None
+    target_ids = set(args.official) if args.official else reg.current_targets(officials)
     exit_code = 0
     for official in officials:
         official_id = official.get("id")

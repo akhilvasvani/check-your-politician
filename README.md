@@ -15,7 +15,7 @@ The project makes public records easier to inspect. It does not assert that a co
 
 V1 includes:
 
-- An index of all 16 officials
+- An index of the current mayor and 15 council seats, with former-officeholder profiles
 - Per-official funding and public-action profiles
 - Donor filtering by type and sorting by donor, type, employer, contribution count, latest contribution, and total
 - Expandable contribution detail with filing links where a verified source match is available
@@ -202,19 +202,17 @@ fails validation rather than being trusted.
 | Campaign contributions | LA Ethics Commission, "City Campaign Contributions (and Misc. Increases to Cash)" | Public Socrata API, dataset [`m6g2-gc6c`](https://data.lacity.org/d/m6g2-gc6c), no auth required |
 | Campaign statement filing links (for `contributions[].source_url`) | LA Ethics Commission, "City Campaign Statements Filed" | Public Socrata API, dataset [`br3a-db9a`](https://data.lacity.org/d/br3a-db9a), no auth required |
 | Council votes, motions, ordinances | LA City Clerk's Council File Management System (CFMS) | **No official bulk API, CSV, or JSON export exists** (confirmed — CFMS is not built on Legistar, which is where such an export would normally live). Hand-curated per item at `data/sources/records/<official-id>.json`, each entry individually verified against its own CFMS record page and cross-checked with news coverage, then versioned like any other data change. An unofficial third-party paid API exists for CFMS; it was deliberately not used here — the project's policy is to prefer free, official access, and to ask before adopting any paid service. |
-| Mayoral executive directives/orders | mayor.lacity.gov | Individually verified PDFs; no discoverable stable per-item URL pattern, so these render without a per-item source link (dataset-level citation only) |
+| Mayoral executive directives/orders | mayor.lacity.gov | Individually verified PDFs; use an explicit official per-item URL when available |
 
-### Known limitation: employer/occupation on automated funding refreshes
+### Employer and occupation in funding refreshes
 
-The Socrata contributions dataset (`m6g2-gc6c`) does **not** include donor
-occupation or employer — those two fields exist only in the Ethics
-Commission's manual CSV export UI, not its API. `build_funding.py
---fetch-socrata` therefore writes `employer: null` for every donor, and adds
-a `source_notes` warning to the build report when it does. This is a real
-gap in the public API. A manual CSV may contain richer values; the November
-2026 published baseline already has null employer fields. The comparison
-report flags any later loss of previously populated employer or occupation
-information (including donors that disappear from the top 30).
+The December 21, 2026 review confirmed that the public Socrata contribution
+dataset exposes `con_empr` and `con_occp`. Earlier refreshes discarded them;
+the builder now maps both. Missing source values remain missing. Employer
+and occupation are selected independently from the most recent nonblank
+reported contribution, with deterministic same-date ordering. A source may
+return no employment details; in that case the warning is retained.
+The comparison report flags losses of previously populated details.
 
 The builder selects the top 30 by descending total, then case-folded name,
 then exact name. Same-date contribution ordering and employer selection are
@@ -341,10 +339,7 @@ Vercel Production picks up the push to `main` and redeploys.
 - Legislative/voting data is hand-curated (no official bulk export exists —
   see "Source policy" above) and is therefore a curated, verifiable sample
   of an official's public actions, not a complete voting record.
-- Automated funding refreshes lack donor employer/occupation (a public-API
-  limitation, documented above) — the richer, manually-downloaded-CSV
-  version of that field is not overwritten unless a maintainer merges a
-  refresh PR that removes it.
+- Employer and occupation reflect the source rows and may be absent. Review any loss of previously populated values.
 - `data/freshness.json` (v2) is generated on every build but is not yet
   surfaced in the UI. The per-file `source.retrieved_at` is a build date, not
   a freshness signal; correcting it is a separate future task.
@@ -393,3 +388,22 @@ full step-by-step (importing into Vercel, custom-domain/CNAME setup,
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
+
+
+### December 14, 2026 roster transition
+
+The [City Clerk roster](https://clerk.lacity.gov/articles/current-elected-officials)
+and [certified election resolution](https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=49)
+establish the new mayor and councilmembers for districts 3 and 9. The
+[District 4 FAQ](https://cd4.lacity.gov/faq/) confirms the vacancy and
+temporary caretaker Traci Park, who remains the elected District 11 member.
+The map and index represent the vacant seat directly. Past office profiles
+retain their original IDs and data. Raman's council and mayoral profiles
+are separate. Default CLI refreshes rebuild current profiles while carrying
+former profiles forward unchanged; explicitly target a former ID only when
+reviewing corrections to that tenure. New candidate mappings are based on
+exact names and IDs in the [campaign statements dataset](https://data.lacity.org/d/br3a-db9a).
+Only candidate committees are included, not independent expenditures or
+the prior office's committees. New record samples are not complete; an
+empty sample is not evidence of no actions. Bass's certified result is
+recorded with the official election source.
