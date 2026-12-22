@@ -52,7 +52,7 @@ jobs:
       REFRESH_RUN_ID: gh-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5 (Node 24)
         with:
           persist-credentials: false
 
@@ -77,7 +77,7 @@ jobs:
 
       - name: Set up Python
         if: steps.schedule.outputs.run_refresh == 'true'
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6 (Node 24)
         with:
           python-version: "3.11"
 
@@ -131,7 +131,7 @@ jobs:
 
       - name: Upload data comparison and build report
         if: ${{ !cancelled() && steps.schedule.outputs.run_refresh == 'true' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6 (Node 24)
         with:
           name: refresh-data-review
           path: |
@@ -178,7 +178,7 @@ jobs:
         # Only this run's verified publication may be proposed.
         if: ${{ !cancelled() && steps.schedule.outputs.run_refresh == 'true' && steps.verify.outcome == 'success' && steps.review.outcome == 'success' && steps.summary.outcome == 'success' && steps.app-token.outcome == 'success' && steps.app-token.outputs.token != '' }}
         continue-on-error: true # surface the diagnostic below instead of a bare action failure
-        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8 (Node 24)
         with:
           token: ${{ steps.app-token.outputs.token }}
           branch: automated/data-refresh
