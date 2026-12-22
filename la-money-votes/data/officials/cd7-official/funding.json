@@ -16,7 +16,7 @@
     "committees": [
       "MONICA RODRIGUEZ FOR CITY COUNCIL 2026"
     ],
-    "retrieved_at": "2026-11-02",
+    "retrieved_at": "2026-12-21",
     "methodology_version": "1.0"
   },
   "donors": [
@@ -33,7 +33,7 @@
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
@@ -50,7 +50,7 @@
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
@@ -67,7 +67,7 @@
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
@@ -92,7 +92,7 @@
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
@@ -109,7 +109,7 @@
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=140987",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2026-01-01",
               "to": "2026-04-18"
@@ -122,56 +122,22 @@
       ]
     },
     {
-      "name": "Louis Dargenzio",
-      "type": "individual",
+      "name": "AAAR, Inc.",
+      "type": "business",
       "total": 1000,
       "employer": null,
       "contributions": [
         {
-          "date": "2025-10-13",
+          "date": "2026-03-12",
           "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "source_url": "https://ethics.lacity.org/view/?document_id=140987",
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-10-13",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-10-20",
-          "amount": -1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
+              "from": "2026-01-01",
+              "to": "2026-04-18"
             },
             "meeting_date": null,
             "record_id": "1483719",
@@ -181,289 +147,19 @@
       ]
     },
     {
-      "name": "Thrive",
+      "name": "Aaron Aszkenazy",
       "type": "individual",
       "total": 1000,
       "employer": null,
       "contributions": [
-        {
-          "date": "2025-11-13",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-11-25",
-          "amount": -1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-11-25",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Adel Villalobos",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-21",
-          "amount": 300,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-11-23",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-12-08",
-          "amount": -300,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Yuval Bar Zemer",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-11-27",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-12-04",
-          "amount": 500,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-12-08",
-          "amount": -500,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Josh Greenly",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-12-11",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-12-11",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
         {
           "date": "2025-12-17",
-          "amount": -1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Kay Mazza",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-30",
           "amount": 1000,
           "source_url": "https://ethics.lacity.org/view/?document_id=138488",
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-11-28",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-12-19",
-          "amount": -1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
@@ -476,195 +172,19 @@
       ]
     },
     {
-      "name": "Raymond Bidenost",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-17",
-          "amount": 500,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-12-31",
-          "amount": -500,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-12-31",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Verenice Lopez",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-21",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Sky Dayton",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-03",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Xevichez Sushi Bar",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-21",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Alma Lopez",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-21",
-          "amount": 250,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        },
-        {
-          "date": "2025-12-30",
-          "amount": 750,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Coro Nane, LLC(Gabriela Mazorra)",
+      "name": "Accor Management Us Inc",
       "type": "business",
       "total": 1000,
       "employer": null,
       "contributions": [
         {
-          "date": "2025-10-20",
+          "date": "2025-12-08",
           "amount": 1000,
           "source_url": "https://ethics.lacity.org/view/?document_id=138488",
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
@@ -677,294 +197,19 @@
       ]
     },
     {
-      "name": "Arwen Dayton",
+      "name": "Acsgroup",
       "type": "individual",
       "total": 1000,
       "employer": null,
       "contributions": [
         {
-          "date": "2025-10-03",
+          "date": "2025-11-19",
           "amount": 1000,
           "source_url": "https://ethics.lacity.org/view/?document_id=138488",
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Julia Ciardullo",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-23",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Tim Gaspar",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-23",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Prime Administration LLC(Elif Kimyacioglu)",
-      "type": "business",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-23",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Farshad Fardad",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-06",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "LCCC PAC, A Bi-Partisan Coalition of Municipal, County, Latino Appointed and Elected Leaders PAC",
-      "type": "pac",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-06",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Heather Rozman",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-24",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Erika Mcconnell",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-28",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Molera Alvarez Llc(Ruben Alvarez)",
-      "type": "business",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-28",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Apartment Association of Greater Los Angeles PAC",
-      "type": "pac",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-06",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Devon Rosenheim",
-      "type": "individual",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-29",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
-            "reporting_period": {
-              "from": "2025-01-01",
-              "to": "2025-12-31"
-            },
-            "meeting_date": null,
-            "record_id": "1483719",
-            "methodology_version": "1.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Motion Picture Association Local PAC",
-      "type": "pac",
-      "total": 1000,
-      "employer": null,
-      "contributions": [
-        {
-          "date": "2025-10-29",
-          "amount": 1000,
-          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-          "provenance": {
-            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
-            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
@@ -989,7 +234,383 @@
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Adam Milstein",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-12-12",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Adel Villalobos",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-10-21",
+          "amount": 300,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        },
+        {
+          "date": "2025-11-23",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        },
+        {
+          "date": "2025-12-08",
+          "amount": -300,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Adrineh Mirzayan",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2026-03-12",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2026-01-01",
+              "to": "2026-04-18"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alejandra Rodriguez",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-12-31",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alex Grigorians",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2026-03-12",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2026-01-01",
+              "to": "2026-04-18"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alex Samek",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-11-05",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alin Boghossian",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2026-03-12",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2026-01-01",
+              "to": "2026-04-18"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Allan Mutchnik",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-11-19",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Allen Parseghian",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2026-03-12",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2026-01-01",
+              "to": "2026-04-18"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alma Lopez",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-10-21",
+          "amount": 250,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        },
+        {
+          "date": "2025-12-30",
+          "amount": 750,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Amal Esfandiari",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-10-13",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "American Hotel and Lodging Association",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2026-01-09",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2026-01-01",
+              "to": "2026-04-18"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Amir Goldfiner",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-12-15",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
@@ -1014,7 +635,7 @@
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
@@ -1027,19 +648,19 @@
       ]
     },
     {
-      "name": "Ingrid Flintoft",
+      "name": "Ana Valdez",
       "type": "individual",
       "total": 1000,
       "employer": null,
       "contributions": [
         {
-          "date": "2025-10-31",
+          "date": "2025-12-30",
           "amount": 1000,
           "source_url": "https://ethics.lacity.org/view/?document_id=138488",
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
@@ -1052,22 +673,197 @@
       ]
     },
     {
-      "name": "Prima Waste",
+      "name": "Andrew Hewitt",
       "type": "individual",
       "total": 1000,
       "employer": null,
       "contributions": [
         {
-          "date": "2025-10-31",
+          "date": "2025-12-04",
           "amount": 1000,
           "source_url": "https://ethics.lacity.org/view/?document_id=138488",
           "provenance": {
             "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
             "source_url": "https://ethics.lacity.org/view/?document_id=138488",
-            "retrieved_at": "2026-11-02",
+            "retrieved_at": "2026-12-21",
             "reporting_period": {
               "from": "2025-01-01",
               "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Andrew M Marroquin M",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-12-29",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Andrew Turf",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-11-03",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Angineh Aghamalian",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2026-03-12",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2026-01-01",
+              "to": "2026-04-18"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Anthony Fiore",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-12-05",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Antonio Esfandiari",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-10-07",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Antonio Torres",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2025-12-22",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=138488",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2025-01-01",
+              "to": "2025-12-31"
+            },
+            "meeting_date": null,
+            "record_id": "1483719",
+            "methodology_version": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Anush Yemenidjian",
+      "type": "individual",
+      "total": 1000,
+      "employer": null,
+      "contributions": [
+        {
+          "date": "2026-03-12",
+          "amount": 1000,
+          "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+          "provenance": {
+            "source_name": "Los Angeles City Ethics Commission \u2014 City Campaign Contributions (and Misc. Increases to Cash)",
+            "source_url": "https://ethics.lacity.org/view/?document_id=140987",
+            "retrieved_at": "2026-12-21",
+            "reporting_period": {
+              "from": "2026-01-01",
+              "to": "2026-04-18"
             },
             "meeting_date": null,
             "record_id": "1483719",
