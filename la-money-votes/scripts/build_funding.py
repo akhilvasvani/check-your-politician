@@ -39,9 +39,11 @@ import csv
 import json
 import re
 import sys
+from collections import Counter
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pipeline import atomic_io, donor_types, provenance as prov, registry as reg, schemas, socrata, validation
@@ -245,7 +247,62 @@ def load_rows_by_official_from_api(committees_by_official: dict, use_cache_only:
     return group_rows_by_official(rows, committees_by_official)
 
 
-def build_donors(rows, statement_links=None, retrieved_at=None, methodology_version=None, source_name=None, source_notes=None):
+def filing_document_id(url):
+    """Extract only an official, item-level Ethics filing ID."""
+    if not validation.is_ethics_filing_url(url):
+        return None
+    parsed = urlparse(url)
+    if parsed.path.startswith("/viewdoc/"):
+        return parsed.path.rstrip("/").split("/")[-1]
+    return parse_qs(parsed.query)["document_id"][0]
+
+
+def reviewed_filing_link(url, match_key, named_statement_link, attestations):
+    """Gate the disputed document with the reviewed committee and period.
+
+    Offline identity check, not a promise that the remote viewer will never
+    return the wrong response again. Reviewers must recheck the live filing.
+    """
+    doc = filing_document_id(url)
+    if doc != "137788":
+        return url
+    reviewed = (attestations or {}).get(doc, {}).get("reviewed_observation", {})
+    expected = (
+        reviewed.get("committee_id"),
+        reviewed.get("period_from"),
+        reviewed.get("period_to"),
+        (reviewed.get("committee_name") or "").casefold(),
+    )
+    if reviewed.get("document_id") == doc and reviewed.get("response_rows", 0) > 0 and match_key == expected and named_statement_link == url:
+        return url
+    return None
+
+
+def reviewed_contribution_key(contribution):
+    provenance = contribution.get("provenance") or {}
+    period = provenance.get("reporting_period") or {}
+    return (
+        contribution.get("date"), contribution.get("amount"),
+        provenance.get("record_id"), period.get("from"), period.get("to"),
+        filing_document_id(contribution.get("source_url")),
+    )
+
+
+def attestation_applies(donor, attestation):
+    if "reviewed_contributions" not in attestation:
+        # Existing roster-transition attestations retain their prior behavior.
+        return True
+    expected = Counter(
+        (c["date"], c["amount"], c["committee_id"], c["period_from"],
+         c["period_to"], c["document_id"])
+        for c in attestation["reviewed_contributions"]
+    )
+    return bool(expected) and expected == Counter(
+        reviewed_contribution_key(c) for c in donor["contributions"]
+    )
+
+
+def build_donors(rows, statement_links=None, retrieved_at=None, methodology_version=None, source_name=None, source_notes=None, filing_link_attestations=None):
     statement_links = statement_links or {}
     grouped = {}
     # Source responses without these optional fields need an explicit warning.
@@ -281,13 +338,17 @@ def build_donors(rows, statement_links=None, retrieved_at=None, methodology_vers
                 parse_date(row.get(COL_PERIOD_END)) or "",
             )
             name_key = (row.get(COL_COMMITTEE) or "").strip().casefold()
-            source_url = statement_links.get((*link_key, name_key), statement_links.get(link_key))
-            # The official statements dataset currently links this McOsker
-            # reporting period to a different candidate (Bass). Do not
-            # advertise a filing that cannot support the contribution.
-            if link_key == ("1477992", "2025-07-01", "2025-12-31") and source_url and ("document_id=137788" in source_url or source_url.endswith("/137788")):
-                source_url = None
-                warning = "McOsker 2025-12-31 filing link resolves to a different committee; source link omitted pending correction"
+            named_link = statement_links.get((*link_key, name_key))
+            source_url = named_link or statement_links.get(link_key)
+            if filing_document_id(source_url) == "137788":
+                source_url = reviewed_filing_link(
+                    source_url, (*link_key, name_key), named_link, filing_link_attestations
+                )
+                warning = (
+                    "McOsker filing 137788: reviewed committee and period match; recheck the live filing because an earlier response returned Bass document 133962"
+                    if source_url else
+                    "Filing 137788 lacks a matching reviewed committee and period; source link omitted pending review"
+                )
                 if source_notes is not None and warning not in source_notes:
                     source_notes.append(warning)
             if source_url:
@@ -405,6 +466,7 @@ def build_funding_payload(official, rows, entry, statement_links, today, retriev
             methodology_version=prov.METHODOLOGY_VERSION,
             source_name=source_block["name"],
             source_notes=source_notes,
+            filing_link_attestations=entry["funding"].get("filing_link_attestations"),
         ),
     }
     # Filing reviewer attestations are scoped to one person/office profile.
@@ -413,9 +475,13 @@ def build_funding_payload(official, rows, entry, statement_links, today, retriev
     verified = entry["funding"].get("donor_type_attestations", {})
     for donor in payload["donors"]:
         attestation = verified.get(donor["name"])
-        if attestation:
+        if attestation and attestation_applies(donor, attestation):
             donor["type"] = attestation["type"]
             donor["type_sources"] = attestation["sources"]
+        elif attestation:
+            source_notes.append(
+                f"{official_id}: {donor['name']} contribution evidence changed; donor category needs filing review"
+            )
     return payload
 
 

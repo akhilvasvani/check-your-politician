@@ -23,7 +23,28 @@
         "committees": [
           "Eunisses Hernandez for City Council 2026"
         ],
-        "election_result": "won"
+        "election_result": "won",
+        "donor_type_attestations": {
+          "Building A Stronger CA sponsored by Western States Regional Council of Carpenters": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/138588"
+            ],
+            "filing_categories": [
+              "Committee"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2025-09-11",
+                "amount": 1000,
+                "committee_id": "1479285",
+                "period_from": "2025-07-01",
+                "period_to": "2025-12-31",
+                "document_id": "138588"
+              }
+            ]
+          }
+        }
       },
       "record": {
         "source": {
@@ -84,7 +105,28 @@
         "committees": [
           "Katy Yaroslavsky for City Council 2026"
         ],
-        "election_result": "won"
+        "election_result": "won",
+        "donor_type_attestations": {
+          "AFSCME District Council 36": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/145663"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2026-06-02",
+                "amount": 1000,
+                "committee_id": "1477341",
+                "period_from": "2026-05-28",
+                "period_to": "2026-06-30",
+                "document_id": "145663"
+              }
+            ]
+          }
+        }
       },
       "record": {
         "source": {
@@ -99,7 +141,104 @@
         "committees": [
           "Imelda Padilla for LA City Council 2024"
         ],
-        "election_result": "won"
+        "election_result": "won",
+        "donor_type_attestations": {
+          "CA Teamsters Public Affairs Council Public Affairs Fund": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/115158"
+            ],
+            "filing_categories": [
+              "Committee"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2024-02-08",
+                "amount": 900,
+                "committee_id": "1461560",
+                "period_from": "2024-01-21",
+                "period_to": "2024-02-17",
+                "document_id": "115158"
+              }
+            ]
+          },
+          "CVN-TIC": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/111966"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2023-12-06",
+                "amount": 900,
+                "committee_id": "1461560",
+                "period_from": "2023-10-01",
+                "period_to": "2023-12-31",
+                "document_id": "111966"
+              }
+            ]
+          },
+          "California's Best": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/111966"
+            ],
+            "filing_categories": [
+              "Committee"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2023-12-09",
+                "amount": 900,
+                "committee_id": "1461560",
+                "period_from": "2023-10-01",
+                "period_to": "2023-12-31",
+                "document_id": "111966"
+              }
+            ]
+          },
+          "Central City Association": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/115685"
+            ],
+            "filing_categories": [
+              "Committee"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2024-02-22",
+                "amount": 900,
+                "committee_id": "1461560",
+                "period_from": "2024-02-18",
+                "period_to": "2024-02-28",
+                "document_id": "115685"
+              }
+            ]
+          },
+          "D.R.I.V.E.": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/119672"
+            ],
+            "filing_categories": [
+              "Committee"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2024-03-04",
+                "amount": 900,
+                "committee_id": "1461560",
+                "period_from": "2024-02-29",
+                "period_to": "2024-06-30",
+                "document_id": "119672"
+              }
+            ]
+          }
+        }
       },
       "record": {
         "source": {
@@ -114,7 +253,47 @@
         "committees": [
           "MONICA RODRIGUEZ FOR CITY COUNCIL 2026"
         ],
-        "election_result": "won"
+        "election_result": "won",
+        "donor_type_attestations": {
+          "Acsgroup": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/138488"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2025-11-19",
+                "amount": 1000,
+                "committee_id": "1483719",
+                "period_from": "2025-01-01",
+                "period_to": "2025-12-31",
+                "document_id": "138488"
+              }
+            ]
+          },
+          "American Hotel and Lodging Association": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/140987"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2026-01-09",
+                "amount": 1000,
+                "committee_id": "1483719",
+                "period_from": "2026-01-01",
+                "period_to": "2026-04-18",
+                "document_id": "140987"
+              }
+            ]
+          }
+        }
       },
       "record": {
         "source": {
@@ -190,7 +369,28 @@
         "committees": [
           "John Lee for City Council 2024"
         ],
-        "election_result": "won"
+        "election_result": "won",
+        "donor_type_attestations": {
+          "All Health": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/120067"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2022-12-21",
+                "amount": 900,
+                "committee_id": "1453331",
+                "period_from": "2022-01-01",
+                "period_to": "2022-12-31",
+                "document_id": "120067"
+              }
+            ]
+          }
+        }
       },
       "record": {
         "source": {
@@ -205,7 +405,66 @@
         "committees": [
           "Hugo Soto-Martinez for City Council 2026"
         ],
-        "election_result": "won"
+        "election_result": "won",
+        "donor_type_attestations": {
+          "Active Ballot Club General Fund": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/142977"
+            ],
+            "filing_categories": [
+              "Committee"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2026-04-30",
+                "amount": 1000,
+                "committee_id": "1480108",
+                "period_from": "2026-04-19",
+                "period_to": "2026-05-16",
+                "document_id": "142977"
+              }
+            ]
+          },
+          "Building A Stronger CA sponsored by Western States Regional Council of Carpenteres": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/150458"
+            ],
+            "filing_categories": [
+              "Committee"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2025-09-11",
+                "amount": 1000,
+                "committee_id": "1480108",
+                "period_from": "2025-07-01",
+                "period_to": "2025-12-31",
+                "document_id": "150458"
+              }
+            ]
+          },
+          "CWA-Cope PCC": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/145888"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2026-06-01",
+                "amount": 1000,
+                "committee_id": "1480108",
+                "period_from": "2026-05-28",
+                "period_to": "2026-06-30",
+                "document_id": "145888"
+              }
+            ]
+          }
+        }
       },
       "record": {
         "source": {
@@ -236,7 +495,191 @@
         "committees": [
           "Tim McOsker for City Council 2026"
         ],
-        "election_result": "won"
+        "election_result": "won",
+        "donor_type_attestations": {
+          "100 Broad Ave. Joint Venture Marcie M May": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/142882"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2026-05-15",
+                "amount": 1000,
+                "committee_id": "1477992",
+                "period_from": "2026-04-19",
+                "period_to": "2026-05-16",
+                "document_id": "142882"
+              }
+            ]
+          },
+          "American Hotel & Lodging Association": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/142882"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2026-05-14",
+                "amount": 1000,
+                "committee_id": "1477992",
+                "period_from": "2026-04-19",
+                "period_to": "2026-05-16",
+                "document_id": "142882"
+              }
+            ]
+          },
+          "Building A Stronger West Sponsored by Western States Regional Council of Carpenters": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/142882"
+            ],
+            "filing_categories": [
+              "Committee"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2026-05-15",
+                "amount": 1000,
+                "committee_id": "1477992",
+                "period_from": "2026-04-19",
+                "period_to": "2026-05-16",
+                "document_id": "142882"
+              }
+            ]
+          }
+        },
+        "filing_link_attestations": {
+          "137788": {
+            "source": "https://ethics.lacity.gov/viewdoc/137788",
+            "data_source": "https://ethics.lacity.gov/dataresults?dtQuery=cmpContributionSearch&ssid=&search_type_id=1&search_type_shortname=CmpContribution&inc_unitemized=yes&inc_itemized=yes&document_id=137788",
+            "previous_observation": {
+              "document_id": "133962",
+              "committee_id": "1471359",
+              "committee_name": "Re-Elect Karen Bass for Mayor 2026",
+              "period_from": "2025-01-01",
+              "period_to": "2025-06-30",
+              "response_rows": 355
+            },
+            "reviewed_observation": {
+              "document_id": "137788",
+              "committee_id": "1477992",
+              "committee_name": "Tim McOsker for City Council 2026",
+              "period_from": "2025-07-01",
+              "period_to": "2025-12-31",
+              "response_rows": 137
+            },
+            "reviewed_on_utc": "2026-12-22",
+            "previously_unmatched_displayed_contributions": [
+              {
+                "name": "Adam Thomas",
+                "date": "2025-10-15",
+                "amount": 143,
+                "filing_categories": [
+                  "Individual"
+                ]
+              },
+              {
+                "name": "Adam Thomas",
+                "date": "2025-12-03",
+                "amount": 857,
+                "filing_categories": [
+                  "Individual"
+                ]
+              },
+              {
+                "name": "AFSCME 2626-Librarians Guild PAC Fund",
+                "date": "2025-12-17",
+                "amount": 1000,
+                "filing_categories": [
+                  "Committee"
+                ]
+              },
+              {
+                "name": "Albert J. Demers",
+                "date": "2025-12-31",
+                "amount": 1000,
+                "filing_categories": [
+                  "Individual"
+                ]
+              },
+              {
+                "name": "Alex Chavez",
+                "date": "2025-12-30",
+                "amount": 1000,
+                "filing_categories": [
+                  "Individual"
+                ]
+              },
+              {
+                "name": "Allan Mutchnik",
+                "date": "2025-11-19",
+                "amount": 1000,
+                "filing_categories": [
+                  "Individual"
+                ]
+              },
+              {
+                "name": "Ann Duni",
+                "date": "2025-12-11",
+                "amount": 1000,
+                "filing_categories": [
+                  "Individual"
+                ]
+              },
+              {
+                "name": "Anthony Duni",
+                "date": "2025-12-11",
+                "amount": 1000,
+                "filing_categories": [
+                  "Individual"
+                ]
+              },
+              {
+                "name": "Anthony Santich",
+                "date": "2025-11-24",
+                "amount": 1000,
+                "filing_categories": [
+                  "Individual"
+                ]
+              },
+              {
+                "name": "Apartment Association of Greater Los Angeles PAC",
+                "date": "2025-10-14",
+                "amount": 1000,
+                "filing_categories": [
+                  "Committee"
+                ]
+              },
+              {
+                "name": "Cameron Thomas",
+                "date": "2025-10-15",
+                "amount": 143,
+                "filing_categories": [
+                  "Individual"
+                ]
+              },
+              {
+                "name": "Cameron Thomas",
+                "date": "2025-12-03",
+                "amount": 857,
+                "filing_categories": [
+                  "Individual"
+                ]
+              }
+            ],
+            "itemized_rows_checked": 135,
+            "itemized_rows_matched": 135,
+            "unmatched_itemized_rows": [],
+            "note": "Earlier viewer data response for requested document 137788 contained Bass document 133962; the recheck returned McOsker document 137788. Cause not established. Recheck the filing identity during every replacement refresh review."
+          }
+        }
       },
       "record": {
         "source": {
