@@ -1090,3 +1090,9 @@ button:focus-visible,
     justify-content: flex-start;
   }
 }
+
+.citymap-marker-vacant {
+  background: #fff;
+  color: #333;
+  border: 2px dashed #555;
+}

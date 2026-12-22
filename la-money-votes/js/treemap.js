@@ -26,7 +26,7 @@
     business: '#5d8a6f'
   };
   var UNKNOWN_TYPE_COLOR = '#9aa0a6';
-  var TYPE_LABELS = { individual: 'Individual', pac: 'PAC', business: 'Business' };
+  var TYPE_LABELS = { individual: 'Individual', pac: 'PAC', business: 'Business / other organization', unknown: 'Conflicting filing categories' };
 
   function escapeHtml(value) {
     if (value === null || value === undefined) return '';

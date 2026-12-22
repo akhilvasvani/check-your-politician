@@ -1,18 +1,267 @@
 [
-  { "id": "mayor-bass", "name": "Karen Bass", "office": "Mayor", "party": { "affiliation": "Democrat", "source": { "name": "Ballotpedia", "url": "https://ballotpedia.org/Karen_Bass" } } },
-  { "id": "cd1-official", "name": "Eunisses Hernandez", "office": "LA City Council District 1", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Eunisses_Hernandez" } } },
-  { "id": "cd2-official", "name": "Adrin Nazarian", "office": "LA City Council District 2", "party": { "affiliation": "Democrat", "source": { "name": "Ballotpedia", "url": "https://ballotpedia.org/Adrin_Nazarian" } } },
-  { "id": "cd3-official", "name": "Bob Blumenfield", "office": "LA City Council District 3", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia — Los Angeles's 3rd City Council district", "url": "https://en.wikipedia.org/wiki/Los_Angeles's_3rd_City_Council_district" } } },
-  { "id": "cd4-official", "name": "Nithya Raman", "office": "LA City Council District 4", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Nithya_Raman" } } },
-  { "id": "cd5-official", "name": "Katy Young Yaroslavsky", "office": "LA City Council District 5", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Katy_Yaroslavsky" } } },
-  { "id": "cd6-official", "name": "Imelda Padilla", "office": "LA City Council District 6", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Imelda_Padilla" } } },
-  { "id": "cd7-official", "name": "Monica Rodriguez", "office": "LA City Council District 7", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Monica_Rodriguez" } } },
-  { "id": "cd8-official", "name": "Marqueece Harris-Dawson", "office": "LA City Council District 8", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Marqueece_Harris-Dawson" } } },
-  { "id": "cd9-official", "name": "Curren D. Price Jr.", "office": "LA City Council District 9", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Curren_Price" } } },
-  { "id": "cd10-official", "name": "Heather Hutt", "office": "LA City Council District 10", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia — Los Angeles City Council", "url": "https://en.wikipedia.org/wiki/Los_Angeles_City_Council" } } },
-  { "id": "cd11-official", "name": "Traci Park", "office": "LA City Council District 11", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Traci_Park" } } },
-  { "id": "cd12-official", "name": "John Lee", "office": "LA City Council District 12", "party": { "affiliation": "Independent", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/John_Lee_(California_politician)" } } },
-  { "id": "cd13-official", "name": "Hugo Soto-Martinez", "office": "LA City Council District 13", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hugo_Soto-Martinez" } } },
-  { "id": "cd14-official", "name": "Ysabel Jurado", "office": "LA City Council District 14", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ysabel_Jurado" } } },
-  { "id": "cd15-official", "name": "Tim McOsker", "office": "LA City Council District 15", "party": { "affiliation": "Democrat", "source": { "name": "Wikipedia — Los Angeles's 15th City Council district", "url": "https://en.wikipedia.org/wiki/Los_Angeles's_15th_City_Council_district" } } }
+  {
+    "id": "mayor-bass",
+    "name": "Karen Bass",
+    "office": "Mayor",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Ballotpedia",
+        "url": "https://ballotpedia.org/Karen_Bass"
+      }
+    },
+    "status": "former",
+    "left_office_on": "2026-12-14",
+    "office_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=49"
+  },
+  {
+    "id": "cd1-official",
+    "name": "Eunisses Hernandez",
+    "office": "LA City Council District 1",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Eunisses_Hernandez"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd2-official",
+    "name": "Adrin Nazarian",
+    "office": "LA City Council District 2",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Ballotpedia",
+        "url": "https://ballotpedia.org/Adrin_Nazarian"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd3-official",
+    "name": "Bob Blumenfield",
+    "office": "LA City Council District 3",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia \u2014 Los Angeles's 3rd City Council district",
+        "url": "https://en.wikipedia.org/wiki/Los_Angeles's_3rd_City_Council_district"
+      }
+    },
+    "status": "former",
+    "left_office_on": "2026-12-14",
+    "office_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=49"
+  },
+  {
+    "id": "cd4-official",
+    "name": "Nithya Raman",
+    "office": "LA City Council District 4",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Nithya_Raman"
+      }
+    },
+    "status": "former",
+    "left_office_on": "2026-12-14",
+    "office_source": "https://cd4.lacity.gov/faq/"
+  },
+  {
+    "id": "cd5-official",
+    "name": "Katy Young Yaroslavsky",
+    "office": "LA City Council District 5",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Katy_Yaroslavsky"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd6-official",
+    "name": "Imelda Padilla",
+    "office": "LA City Council District 6",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Imelda_Padilla"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd7-official",
+    "name": "Monica Rodriguez",
+    "office": "LA City Council District 7",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Monica_Rodriguez"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd8-official",
+    "name": "Marqueece Harris-Dawson",
+    "office": "LA City Council District 8",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Marqueece_Harris-Dawson"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd9-official",
+    "name": "Curren D. Price Jr.",
+    "office": "LA City Council District 9",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Curren_Price"
+      }
+    },
+    "status": "former",
+    "left_office_on": "2026-12-14",
+    "office_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=49"
+  },
+  {
+    "id": "cd10-official",
+    "name": "Heather Hutt",
+    "office": "LA City Council District 10",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia \u2014 Los Angeles City Council",
+        "url": "https://en.wikipedia.org/wiki/Los_Angeles_City_Council"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd11-official",
+    "name": "Traci Park",
+    "office": "LA City Council District 11",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Traci_Park"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd12-official",
+    "name": "John Lee",
+    "office": "LA City Council District 12",
+    "party": {
+      "affiliation": "Independent",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/John_Lee_(California_politician)"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd13-official",
+    "name": "Hugo Soto-Martinez",
+    "office": "LA City Council District 13",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hugo_Soto-Martinez"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd14-official",
+    "name": "Ysabel Jurado",
+    "office": "LA City Council District 14",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ysabel_Jurado"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "cd15-official",
+    "name": "Tim McOsker",
+    "office": "LA City Council District 15",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia \u2014 Los Angeles's 15th City Council district",
+        "url": "https://en.wikipedia.org/wiki/Los_Angeles's_15th_City_Council_district"
+      }
+    },
+    "status": "current",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials"
+  },
+  {
+    "id": "mayor-raman",
+    "name": "Nithya Raman",
+    "office": "Mayor",
+    "status": "current",
+    "term_start": "2026-12-14",
+    "term_expires": "2030-12-08",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials",
+    "election_result_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=49",
+    "party": {
+      "affiliation": "Democrat",
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Nithya_Raman"
+      }
+    }
+  },
+  {
+    "id": "cd3-girvan",
+    "name": "Barri Worth Girvan",
+    "office": "LA City Council District 3",
+    "status": "current",
+    "term_start": "2026-12-14",
+    "term_expires": "2030-12-08",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials",
+    "election_result_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=49"
+  },
+  {
+    "id": "cd9-ugarte",
+    "name": "Jose Ugarte",
+    "office": "LA City Council District 9",
+    "status": "current",
+    "term_start": "2026-12-14",
+    "term_expires": "2030-12-08",
+    "office_source": "https://clerk.lacity.gov/articles/current-elected-officials",
+    "election_result_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=49"
+  }
 ]

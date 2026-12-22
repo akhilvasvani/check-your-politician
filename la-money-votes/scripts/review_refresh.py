@@ -36,6 +36,7 @@ def read_snapshot(read):
         if path.is_absolute() or ".." in path.parts or path.parts[:3] != ("data", "sources", "records"):
             raise ValueError(f"invalid record fixture path for {oid}")
         snapshots[oid] = {
+            "identity": {key: official[key] for key in ("id", "name", "office")},
             "funding": read(f"data/officials/{oid}/funding.json"),
             "record": read(f"data/officials/{oid}/record.json"),
             "fixture": read(fixture, optional=True) or {},
@@ -91,6 +92,10 @@ def compare(old, new):
     for oid in sorted(set(old["officials"]) | set(new["officials"])):
         before, after = old["officials"].get(oid, {}), new["officials"].get(oid, {})
         a, b = before.get("funding", {}), after.get("funding", {})
+        if before and not after:
+            errors.append(f"{oid}: existing profile removed; archive it instead")
+        if before.get("identity") and after.get("identity") and before["identity"] != after["identity"]:
+            errors.append(f"{oid}: existing profile identity changed; use a new ID for a successor")
         ad = {d["name"]: d for d in a.get("donors", [])}
         bd = {d["name"]: d for d in b.get("donors", [])}
         removed = sorted(ad.keys() - bd.keys())

@@ -7,7 +7,7 @@
     "note": "District center points are representative points computed from the official adopted district polygons (guaranteed to fall inside each district's boundary), not self-reported office addresses. Mayor location is Los Angeles City Hall, the seat of the Office of the Mayor."
   },
   "mayor": {
-    "official_id": "mayor-bass",
+    "official_id": "mayor-raman",
     "role": "mayor",
     "center": [
       34.0537767,
@@ -37,7 +37,7 @@
     },
     {
       "district": 3,
-      "official_id": "cd3-official",
+      "official_id": "cd3-girvan",
       "center": [
         34.18073,
         -118.59773
@@ -46,12 +46,20 @@
     },
     {
       "district": 4,
-      "official_id": "cd4-official",
+      "official_id": null,
       "center": [
         34.15604,
         -118.46556
       ],
-      "official_url": "https://councildistrict4.lacity.gov/?nla_win=p,75,75&nla_target=1"
+      "official_url": "https://cd4.lacity.gov/faq/",
+      "status": "vacant",
+      "vacant_since": "2026-12-14",
+      "term_expires": "2028-12-10",
+      "caretaker": {
+        "official_id": "cd11-official",
+        "source_url": "https://cd4.lacity.gov/faq/",
+        "designated_on": "2026-12-12"
+      }
     },
     {
       "district": 5,
@@ -91,7 +99,7 @@
     },
     {
       "district": 9,
-      "official_id": "cd9-official",
+      "official_id": "cd9-ugarte",
       "center": [
         33.99858,
         -118.26946
@@ -157,5 +165,6 @@
     "path": "data/geo/council_districts.geojson",
     "description": "Simplified (topology-preserving) polygon boundaries derived from the same official adopted district geometry, for on-map district shading.",
     "source_url": "https://geohub.lacity.org/datasets/lahub::la-city-council-districts-adopted-2021/about"
-  }
+  },
+  "roster_source": "https://clerk.lacity.gov/articles/current-elected-officials"
 }
