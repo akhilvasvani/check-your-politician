@@ -55,7 +55,7 @@ class SourceCorrectionTests(unittest.TestCase):
         withheld = f.build_donors([row], {KEY[:3]: LEGACY}, filing_link_attestations=self.cd15)
         self.assertNotIn("source_url", withheld[0]["contributions"][0])
 
-    def test_all_twenty_three_classifications_are_scoped_and_match_exact_contributions(self):
+    def test_all_reviewed_classifications_are_scoped_and_match_exact_contributions(self):
         current = registry.current_targets(registry.load_officials())
         count = 0
         for profile, entry in self.registry.items():
@@ -82,7 +82,37 @@ class SourceCorrectionTests(unittest.TestCase):
                     changed = copy.deepcopy(donor)
                     changed["contributions"][0]["provenance"]["record_id"] = "other"
                     self.assertFalse(f.attestation_applies(changed, attestation))
-        self.assertEqual(count, 23)
+        self.assertEqual(count, 25)
+
+    def test_cd12_newly_ranked_nonindividuals_require_reviewed_filing(self):
+        oid = "cd12-official"
+        entry = self.registry[oid]
+        official = next(o for o in registry.load_officials() if o["id"] == oid)
+        for name, doc, page, date, start, end in [
+            ("BCD Restaurants", "115701", 4, "2024-02-27", "2024-02-18", "2024-02-28"),
+            ("Best Western Hollywood Plaza Inn", "108704", 6, "2023-06-10", "2023-01-01", "2023-06-30"),
+        ]:
+            with self.subTest(donor=name):
+                review = entry["funding"]["donor_type_attestations"][name]
+                self.assertEqual(review["filing_categories"], ["Other: Non-Individual"])
+                witness, = review["reviewed_contributions"]
+                self.assertEqual((witness["schedule"], witness["page"]), ("A", page))
+                committee = "John Lee for City Council 2024"
+                key = ("1453331", start, end, committee.casefold())
+                row = f.normalize_api_row(dict(
+                    con_name=name, con_date=date, con_amount="900.00", cmt_id="1453331",
+                    cmt_nm=committee, per_beg_date=start, per_end_date=end,
+                    con_type="Monetary Contributions (Itemized)", election_date="2024-03-05",
+                    form="CA460", schedule="A"))
+                url = "https://ethics.lacity.gov/viewdoc/" + doc
+                for links in ({key: url}, {}, {key: SOURCE}):
+                    donor, = f.build_funding_payload(official, [row], entry, links, DATE, DATE, [])["donors"]
+                    self.assertEqual(donor["total"], 900)
+                    if links.get(key) == url:
+                        self.assertEqual(donor["type"], "business")
+                        self.assertEqual(donor["type_sources"], [url])
+                    else:
+                        self.assertNotIn("type_sources", donor)
 
     def test_reviewed_numeric_occupation_only_omits_exact_scoped_value(self):
         oid = "cd1-official"
