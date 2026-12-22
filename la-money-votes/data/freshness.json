@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-22T00:26:12+00:00",
+  "generated_at": "2026-12-22T01:43:44+00:00",
   "officials": {
     "mayor-bass": {
       "funding": {
@@ -33,22 +33,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-06-30",
         "displayed_donor_count": 30,
         "matched_row_count": 1301,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 5,
         "warning_codes": [
@@ -60,22 +58,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-06-30",
         "displayed_donor_count": 30,
-        "matched_row_count": 2311,
+        "matched_row_count": 2307,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 5,
         "warning_codes": [
@@ -141,22 +137,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-06-30",
         "displayed_donor_count": 30,
         "matched_row_count": 1002,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 4,
         "warning_codes": [
@@ -168,22 +162,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2025-11-19",
         "displayed_donor_count": 30,
         "matched_row_count": 422,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 5,
         "warning_codes": [
@@ -195,22 +187,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-06-30",
         "displayed_donor_count": 30,
         "matched_row_count": 695,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 4,
         "warning_codes": [
@@ -222,22 +212,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2024-12-31",
         "displayed_donor_count": 30,
         "matched_row_count": 412,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 6,
         "warning_codes": [
@@ -276,22 +264,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-06-30",
         "displayed_donor_count": 30,
         "matched_row_count": 1077,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 5,
         "warning_codes": [
@@ -303,22 +289,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-06-30",
         "displayed_donor_count": 30,
         "matched_row_count": 2779,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 7,
         "warning_codes": [
@@ -330,22 +314,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-06-30",
         "displayed_donor_count": 30,
         "matched_row_count": 886,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 5,
         "warning_codes": [
@@ -357,22 +339,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-06-30",
         "displayed_donor_count": 30,
         "matched_row_count": 652,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 5,
         "warning_codes": [
@@ -384,22 +364,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2025-06-30",
         "displayed_donor_count": 30,
         "matched_row_count": 2973,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 10,
         "warning_codes": [
@@ -411,22 +389,20 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
-        "source_retrieved_at": "2026-11-02T23:07:31+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-06-30",
         "displayed_donor_count": 30,
         "matched_row_count": 472,
         "donor_count": 30,
-        "warning_codes": [
-          "EMPLOYER_OCCUPATION_UNAVAILABLE"
-        ]
+        "warning_codes": []
       },
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-11-02T23:07:36+00:00",
-        "last_success_at": "2026-11-02",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 5,
         "warning_codes": [
@@ -438,9 +414,9 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-12-22T00:26:12+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
         "last_success_at": "2026-12-22",
-        "source_retrieved_at": "2026-12-22T00:23:42+00:00",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-10-28",
         "displayed_donor_count": 30,
         "matched_row_count": 6617,
@@ -450,8 +426,8 @@
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-12-21T00:00:00+00:00",
-        "last_success_at": "2026-12-21",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 2,
         "warning_codes": [
@@ -463,9 +439,9 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-12-22T00:26:12+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
         "last_success_at": "2026-12-22",
-        "source_retrieved_at": "2026-12-22T00:23:38+00:00",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-10-28",
         "displayed_donor_count": 30,
         "matched_row_count": 1152,
@@ -475,8 +451,8 @@
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-12-21T00:00:00+00:00",
-        "last_success_at": "2026-12-21",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 0,
         "warning_codes": [
@@ -489,9 +465,9 @@
       "funding": {
         "source_type": "automated_api",
         "status": "ok",
-        "attempted_at": "2026-12-22T00:26:12+00:00",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
         "last_success_at": "2026-12-22",
-        "source_retrieved_at": "2026-12-22T00:23:38+00:00",
+        "source_retrieved_at": "2026-12-22T01:43:38+00:00",
         "latest_reporting_period_end": "2026-10-28",
         "displayed_donor_count": 30,
         "matched_row_count": 1410,
@@ -501,8 +477,8 @@
       "record": {
         "source_type": "manual_curated",
         "status": "ok",
-        "attempted_at": "2026-12-21T00:00:00+00:00",
-        "last_success_at": "2026-12-21",
+        "attempted_at": "2026-12-22T01:43:44+00:00",
+        "last_success_at": "2026-12-22",
         "reviewed_through": null,
         "item_count": 0,
         "warning_codes": [
