@@ -478,6 +478,17 @@ def build_funding_payload(official, rows, entry, statement_links, today, retriev
         if attestation and attestation_applies(donor, attestation):
             donor["type"] = attestation["type"]
             donor["type_sources"] = attestation["sources"]
+            occupation_review = attestation.get("occupation_review")
+            # A reviewed filing may establish that an API occupation value
+            # is not a person's occupation. Only omit the exact reviewed
+            # value for this verified non-individual and contribution set.
+            if (occupation_review and donor["type"] in {"pac", "business"}
+                    and occupation_review.get("source_value")
+                    and donor.get("occupation") == occupation_review["source_value"]):
+                donor.pop("occupation", None)
+                source_notes.append(
+                    f"{official_id}: {donor['name']} reviewed non-individual numeric occupation omitted; source value retained in registry"
+                )
         elif attestation:
             source_notes.append(
                 f"{official_id}: {donor['name']} contribution evidence changed; donor category needs filing review"

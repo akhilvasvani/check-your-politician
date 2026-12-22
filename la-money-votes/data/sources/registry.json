@@ -42,7 +42,13 @@
                 "period_to": "2025-12-31",
                 "document_id": "138588"
               }
-            ]
+            ],
+            "occupation_review": {
+              "source_value": "870169",
+              "source": "https://ethics.lacity.gov/viewdoc/138588",
+              "filing_category": "Committee",
+              "reason": "Both the Socrata occupation field and filing viewer data contain this numeric value. The filing identifies the donor as a committee; the value is not a verified person occupation. Its meaning is unknown. Omit only this reviewed value from display while retaining this source observation."
+            }
           }
         }
       },
@@ -339,7 +345,37 @@
           "Heather Hutt for City Council 2024",
           "Heather Hutt for City Council 2024-General"
         ],
-        "election_result": "won"
+        "election_result": "won",
+        "donor_type_attestations": {
+          "Allstate Engineering": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/108671",
+              "https://ethics.lacity.gov/viewdoc/119707"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2023-06-08",
+                "amount": 900,
+                "committee_id": "1458184",
+                "period_from": "2023-01-01",
+                "period_to": "2023-06-30",
+                "document_id": "108671"
+              },
+              {
+                "date": "2024-06-29",
+                "amount": 900,
+                "committee_id": "1469109",
+                "period_from": "2024-01-01",
+                "period_to": "2024-06-30",
+                "document_id": "119707"
+              }
+            ]
+          }
+        }
       },
       "record": {
         "source": {
@@ -387,6 +423,100 @@
                 "period_from": "2022-01-01",
                 "period_to": "2022-12-31",
                 "document_id": "120067"
+              }
+            ]
+          },
+          "Asian American Hotel Owners Association": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/113193",
+              "https://ethics.lacity.gov/viewdoc/115698"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2024-01-03",
+                "amount": 900,
+                "committee_id": "1453331",
+                "period_from": "2024-01-01",
+                "period_to": "2024-01-20",
+                "document_id": "113193"
+              },
+              {
+                "date": "2024-01-03",
+                "amount": 900,
+                "committee_id": "1453331",
+                "period_from": "2024-01-01",
+                "period_to": "2024-02-17",
+                "document_id": "115698"
+              }
+            ]
+          },
+          "Valley Seafood Market": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/113193",
+              "https://ethics.lacity.gov/viewdoc/115698"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2024-01-13",
+                "amount": 800,
+                "committee_id": "1453331",
+                "period_from": "2024-01-01",
+                "period_to": "2024-01-20",
+                "document_id": "113193"
+              },
+              {
+                "date": "2024-01-13",
+                "amount": 800,
+                "committee_id": "1453331",
+                "period_from": "2024-01-01",
+                "period_to": "2024-02-17",
+                "document_id": "115698"
+              }
+            ]
+          },
+          "Ace Escrow": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/108704"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2023-02-22",
+                "amount": 900,
+                "committee_id": "1453331",
+                "period_from": "2023-01-01",
+                "period_to": "2023-06-30",
+                "document_id": "108704"
+              }
+            ]
+          },
+          "Andrew Friedman Attorney at Law": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/108704"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2023-02-27",
+                "amount": 900,
+                "committee_id": "1453331",
+                "period_from": "2023-01-01",
+                "period_to": "2023-06-30",
+                "document_id": "108704"
               }
             ]
           }
@@ -463,6 +593,25 @@
                 "document_id": "145888"
               }
             ]
+          },
+          "Engineers and Architects Association": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/150458"
+            ],
+            "filing_categories": [
+              "Committee"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2025-08-18",
+                "amount": 1000,
+                "committee_id": "1480108",
+                "period_from": "2025-07-01",
+                "period_to": "2025-12-31",
+                "document_id": "150458"
+              }
+            ]
           }
         }
       },
@@ -480,7 +629,37 @@
           "Jurado for City Council 2024",
           "Ysabel Jurado for City Council 2024-General"
         ],
-        "election_result": "won"
+        "election_result": "won",
+        "donor_type_attestations": {
+          "Engineers and Architects Association": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/115128",
+              "https://ethics.lacity.gov/viewdoc/119616"
+            ],
+            "filing_categories": [
+              "Committee"
+            ],
+            "reviewed_contributions": [
+              {
+                "date": "2024-02-05",
+                "amount": 900,
+                "committee_id": "1457034",
+                "period_from": "2024-01-21",
+                "period_to": "2024-02-17",
+                "document_id": "115128"
+              },
+              {
+                "date": "2024-05-29",
+                "amount": 900,
+                "committee_id": "1468091",
+                "period_from": "2024-01-01",
+                "period_to": "2024-06-30",
+                "document_id": "119616"
+              }
+            ]
+          }
+        }
       },
       "record": {
         "source": {

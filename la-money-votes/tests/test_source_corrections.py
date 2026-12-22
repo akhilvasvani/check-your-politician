@@ -55,7 +55,7 @@ class SourceCorrectionTests(unittest.TestCase):
         withheld = f.build_donors([row], {KEY[:3]: LEGACY}, filing_link_attestations=self.cd15)
         self.assertNotIn("source_url", withheld[0]["contributions"][0])
 
-    def test_all_sixteen_classifications_are_scoped_and_match_exact_contributions(self):
+    def test_all_twenty_three_classifications_are_scoped_and_match_exact_contributions(self):
         current = registry.current_targets(registry.load_officials())
         count = 0
         for profile, entry in self.registry.items():
@@ -65,7 +65,7 @@ class SourceCorrectionTests(unittest.TestCase):
                 with self.subTest(profile=profile, donor=name):
                     count += 1
                     self.assertIn(profile, current)
-                    self.assertIn(profile, {"cd1-official", "cd5-official", "cd6-official", "cd7-official", "cd12-official", "cd13-official", "cd15-official"})
+                    self.assertIn(profile, {"cd1-official", "cd5-official", "cd6-official", "cd7-official", "cd10-official", "cd12-official", "cd13-official", "cd14-official", "cd15-official"})
                     contributions = [{
                         "date": r["date"], "amount": r["amount"],
                         "source_url": "https://ethics.lacity.gov/viewdoc/" + r["document_id"],
@@ -82,7 +82,37 @@ class SourceCorrectionTests(unittest.TestCase):
                     changed = copy.deepcopy(donor)
                     changed["contributions"][0]["provenance"]["record_id"] = "other"
                     self.assertFalse(f.attestation_applies(changed, attestation))
-        self.assertEqual(count, 16)
+        self.assertEqual(count, 23)
+
+    def test_reviewed_numeric_occupation_only_omits_exact_scoped_value(self):
+        oid = "cd1-official"
+        entry = self.registry[oid]
+        name = "Building A Stronger CA sponsored by Western States Regional Council of Carpenters"
+        attestation = entry["funding"]["donor_type_attestations"][name]
+        witness = attestation["reviewed_contributions"][0]
+        committee = "Eunisses Hernandez for City Council 2026"
+        row = {
+            f.COL_CONTRIBUTOR: name, f.COL_DATE: witness["date"], f.COL_AMOUNT: str(witness["amount"]),
+            f.COL_COMMITTEE: committee, f.COL_COMMITTEE_ID: witness["committee_id"],
+            f.COL_PERIOD_BEG: witness["period_from"], f.COL_PERIOD_END: witness["period_to"],
+            f.COL_TYPE: "Monetary Contributions (Itemized)", f.COL_OCCUPATION: "870169",
+        }
+        link_key = (witness["committee_id"], witness["period_from"], witness["period_to"], committee.casefold())
+        links = {link_key: attestation["sources"][0]}
+        official = next(o for o in registry.load_officials() if o["id"] == oid)
+        notes = []
+        d = f.build_funding_payload(official, [row], entry, links, DATE, DATE, notes)["donors"][0]
+        self.assertEqual(d["type"], "pac")
+        self.assertNotIn("occupation", d)
+        self.assertTrue(any("numeric occupation omitted" in note for note in notes))
+        self.assertEqual(attestation["occupation_review"]["source_value"], "870169")
+        changed = dict(row, **{f.COL_OCCUPATION: "Different source value"})
+        d = f.build_funding_payload(official, [changed], entry, links, DATE, DATE, [])["donors"][0]
+        self.assertEqual(d["occupation"], "Different source value")
+        changed = dict(row, **{f.COL_AMOUNT: "1"})
+        d = f.build_funding_payload(official, [changed], entry, links, DATE, DATE, [])["donors"][0]
+        self.assertEqual(d["occupation"], "870169")
+        self.assertNotIn("type_sources", d)
 
     def test_classification_applies_in_payload_and_not_to_unreviewed_campaign(self):
         oid = "cd1-official"
