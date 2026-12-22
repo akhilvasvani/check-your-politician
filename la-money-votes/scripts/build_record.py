@@ -84,7 +84,7 @@ def build_record_payload(official_id, entry, retrieved_at):
     items = []
     for item in fixture_items:
         council_file = item.get("council_file")
-        url = source_url_for(council_file)
+        url = item.get("source_url") or source_url_for(council_file)
         enriched = dict(item)
         enriched["source_url"] = url
         enriched["provenance"] = prov.make_provenance(
@@ -166,7 +166,7 @@ def main() -> None:
         raise SystemExit(1)
 
     retrieved_at = date.today().isoformat()
-    target_ids = set(args.official) if args.official else None
+    target_ids = set(args.official) if args.official else reg.current_targets(officials)
 
     exit_code = 0
     for official in officials:

@@ -4,10 +4,11 @@
     "name": "Karen Bass",
     "office": "Mayor",
     "reelection": {
-      "active": true,
+      "active": false,
       "election_date": "2026-11-03",
       "committee": "Re-Elect Karen Bass for Mayor 2026",
-      "result": null
+      "result": "lost",
+      "result_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=6"
     }
   },
   "source": {

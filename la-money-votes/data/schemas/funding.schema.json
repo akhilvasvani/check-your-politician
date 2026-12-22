@@ -41,9 +41,10 @@
         "required": ["name", "type", "total", "contributions"],
         "properties": {
           "name": { "type": "string" },
-          "type": { "type": "string", "enum": ["individual", "pac", "business"] },
+          "type": { "type": "string", "enum": ["individual", "pac", "business", "unknown"] },
           "total": { "type": "number" },
           "employer": { "type": ["string", "null"] },
+        "occupation": { "type": ["string", "null"] },
           "contributions": {
             "type": "array",
             "items": {

@@ -63,6 +63,13 @@ def validate_cross_reference(officials: list, registry: dict) -> list:
             problems.append(f"duplicate official id '{oid}' in data/officials.json")
         seen.add(oid)
 
+    owners = {}
+    for oid, entry in registry.get("officials", {}).items():
+        for name in entry.get("funding", {}).get("committees", []):
+            key = name.strip().casefold()
+            if key in owners and owners[key] != oid:
+                problems.append(f"committee {name!r} assigned to both {owners[key]} and {oid}")
+            owners[key] = oid
     return problems
 
 
@@ -71,3 +78,15 @@ def registry_entry(registry: dict, official_id: str) -> dict:
     if entry is None:
         raise KeyError(f"no registry.json entry for official '{official_id}'")
     return entry
+
+
+def current_targets(officials):
+    """Default CLI refresh excludes former office/tenure profiles.
+    None retains full-build behavior for older indexes without archives.
+    """
+    if not any(o.get("status") == "former" for o in officials):
+        return None
+    ids = {o["id"] for o in officials if o.get("status") != "former"}
+    if not ids:
+        raise ValueError("roster contains no current officials")
+    return ids

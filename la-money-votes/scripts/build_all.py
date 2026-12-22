@@ -330,7 +330,10 @@ def _funding_entry(*, prev, status, attempted_at, run_date, attempt_source_type,
         codes.append("SOURCE_TYPE_UNKNOWN")
     if last_success_at and displayed == 0:
         codes.append("ZERO_ITEMS")
-    if source_type == "automated_api":
+    if source_type == "automated_api" and (
+        (status == "ok" and not any(build_funding.clean_field(row.get(build_funding.COL_EMPLOYER)) or build_funding.clean_field(row.get(build_funding.COL_OCCUPATION)) for row in (matched_rows or [])))
+        or (status != "ok" and "EMPLOYER_OCCUPATION_UNAVAILABLE" in prev.get("warning_codes", []))
+    ):
         codes.append("EMPLOYER_OCCUPATION_UNAVAILABLE")
     return {
         "source_type": source_type,
@@ -1004,8 +1007,8 @@ def main() -> None:
             Path(args.markdown_path).write_text(report.to_markdown() + "\n")
         _print_report(report)
 
-    target_ids = set(args.official) if args.official else None
     officials = reg.load_officials()
+    target_ids = set(args.official) if args.official else reg.current_targets(officials)
     try:
         report, _ = build_snapshot(
             run_id=args.run_id,

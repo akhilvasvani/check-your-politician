@@ -112,27 +112,38 @@ async function loadOfficialsIndex() {
   const list = document.getElementById("official-list");
   if (!list) return;
 
-  let officials;
+  let officials, districts;
   try {
-    const res = await fetch("data/officials.json");
-    officials = await res.json();
+    [officials, districts] = await Promise.all(["data/officials.json", "data/districts.json"].map(async (url) => {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(url);
+      return res.json();
+    }));
   } catch (err) {
-    list.innerHTML = `<p class="load-error">Could not load officials list.</p>`;
+    list.innerHTML = '<p class="load-error">Could not load current officials and seats.</p>';
     return;
   }
-
-  list.innerHTML = officials
-    .map((o) => {
-      const pending = isPlaceholderName(o.name);
-      return `
-        <a class="official-card" href="official.html?id=${encodeURIComponent(o.id)}">
-          <h2>${escapeHtml(displayName(o))}</h2>
-          <p class="official-card-office">${escapeHtml(o.office)}</p>
-          ${pending ? `<p class="official-card-pending">Name pending confirmation</p>` : ""}
-        </a>
-      `;
-    })
-    .join("");
+  const byId = new Map(officials.map(o => [o.id, o]));
+  function card(o) {
+    return `<a class="official-card" href="official.html?id=${encodeURIComponent(o.id)}">
+      <h2>${escapeHtml(displayName(o))}</h2>
+      <p class="official-card-office">${escapeHtml(o.office)}</p>
+      ${o.status === "former" ? '<p>Former officeholder</p>' : ''}
+    </a>`;
+  }
+  list.innerHTML = [districts.mayor, ...districts.districts].map(seat => {
+    if (seat.status === "vacant") {
+      const caretaker = byId.get(seat.caretaker.official_id);
+      return `<article class="official-card"><h2>Vacant</h2>
+        <p class="official-card-office">LA City Council District ${seat.district}</p>
+        <p>Temporary caretaker: ${escapeHtml(caretaker.name)} (District 11). Not the elected District ${seat.district} representative.</p>
+        <a href="${escapeHtml(seat.official_url)}" target="_blank" rel="noopener noreferrer">District information</a></article>`;
+    }
+    const official = byId.get(seat.official_id);
+    return official ? card(official) : '';
+  }).join("");
+  const archive = document.getElementById("former-official-list");
+  if (archive) archive.innerHTML = officials.filter(o => o.status === "former").map(card).join("");
 }
 
 // ---------------------------------------------------------------------------
@@ -170,9 +181,9 @@ function renderReelectionBanner(reelection) {
 
   let status;
   if (upcoming) {
-    status = "Running for re-election";
+    status = reelection.campaign_kind === "initial" ? "Running for office" : "Running for re-election";
   } else if (held) {
-    status = ELECTION_RESULT_LABELS[reelection.result] || "Election already held";
+    status = reelection.campaign_kind === "initial" && reelection.result === "won" ? "Won election" : ELECTION_RESULT_LABELS[reelection.result] || "Election already held";
   } else {
     status = "Not currently in an active re-election campaign";
   }
@@ -185,6 +196,9 @@ function renderReelectionBanner(reelection) {
       )}</span>`
     );
   }
+  if (reelection.result_source) {
+    parts.push(`<a href="${escapeHtml(reelection.result_source)}" target="_blank" rel="noopener noreferrer">Certified election results</a>`);
+  }
   if (reelection.committee) {
     parts.push(`<span class="reelection-committee">${escapeHtml(reelection.committee)}</span>`);
   }
@@ -195,7 +209,7 @@ function renderReelectionBanner(reelection) {
 // Donor list — filter by type, sort by any column
 // ---------------------------------------------------------------------------
 
-const DONOR_TYPE_LABELS = { individual: "Individual", pac: "PAC", business: "Business" };
+const DONOR_TYPE_LABELS = { individual: "Individual", pac: "PAC", business: "Business / other organization", unknown: "Conflicting filing categories" };
 
 function donorTotal(donor) {
   return typeof donor.total === "number" ? donor.total : parseFloat(donor.total) || 0;
@@ -277,8 +291,8 @@ function donorRowHtml(donor, rowIndex) {
   return `
     <tr>
       <td class="donor-name">${escapeHtml(donor.name)}</td>
-      <td><span class="type-badge type-${escapeHtml(type || "unknown")}">${escapeHtml(typeLabel)}</span></td>
-      <td class="donor-employer">${donor.employer ? escapeHtml(donor.employer) : '<span class="muted">—</span>'}</td>
+      <td><span class="type-badge type-${escapeHtml(type || "unknown")}">${escapeHtml(typeLabel)}</span>${(donor.type_sources || []).map((url, i) => ` <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Filing ${i + 1}</a>`).join("")}</td>
+      <td class="donor-employer">${donor.employer ? escapeHtml(donor.employer) : '<span class="muted">Not reported</span>'}${donor.occupation ? `<div class="muted">Occupation: ${escapeHtml(donor.occupation)}</div>` : ''}</td>
       <td class="num">${
         contributions.length
           ? `<button type="button" class="donor-details-toggle" aria-expanded="false" aria-controls="${detailsId}">${contributions.length}</button>`
@@ -403,12 +417,16 @@ function renderFundingStats(donors) {
   const el = document.getElementById("funding-stats");
   if (!el) return;
   const total = donors.reduce((sum, d) => sum + donorTotal(d), 0);
-  el.textContent = `${formatMoney(total)} raised from ${donors.length} donor${donors.length === 1 ? "" : "s"}`;
+  el.textContent = `${formatMoney(total)} total among ${donors.length} displayed donor${donors.length === 1 ? "" : "s"}`;
 }
 
 function renderFunding(funding) {
   const donors = funding.donors || [];
   renderFundingStats(donors);
+  if (funding.source && funding.source.availability === "pending_committee_verification") {
+    document.getElementById("funding-stats").textContent = "Funding data not yet available. Candidate committee filings are being verified.";
+    document.getElementById("funding-details").hidden = true;
+  }
   donorState.donors = donors;
   wireDonorFilters(donors);
   wireDonorSorting();
@@ -504,13 +522,14 @@ async function loadOfficialPage() {
     return;
   }
 
-  let funding, record;
+  let funding, record, officials;
   try {
-    [funding, record] = await Promise.all([
+    [funding, officials, record] = await Promise.all([
       fetch(`data/officials/${id}/funding.json`).then((r) => {
         if (!r.ok) throw new Error("funding.json not found");
         return r.json();
       }),
+      fetch("data/officials.json").then(r => { if (!r.ok) throw new Error("officials.json not found"); return r.json(); }),
       fetch(`data/officials/${id}/record.json`).then((r) => {
         if (!r.ok) throw new Error("record.json not found");
         return r.json();
@@ -522,6 +541,27 @@ async function loadOfficialPage() {
   }
 
   const official = funding.official;
+  const profile = officials.find(o => o.id === id);
+  if (!profile || profile.name !== official.name || profile.office !== official.office) {
+    nameEl.textContent = "Official profile data could not be verified";
+    return;
+  }
+  const former = profile.status === "former";
+  const statusEl = document.getElementById("official-status");
+  if (statusEl) {
+    const dates = former ? `Former officeholder. Left office ${formatDate(profile.left_office_on)}.` : profile.term_start ? `Term began ${formatDate(profile.term_start)}; scheduled expiration ${formatDate(profile.term_expires)}.` : "";
+    statusEl.textContent = dates;
+    if (profile.office_source) {
+      const link = document.createElement("a");
+      link.href = profile.office_source; link.textContent = "Official roster / election source"; link.target = "_blank"; link.rel = "noopener noreferrer";
+      statusEl.append(" ", link);
+    }
+  }
+  if (former) {
+    document.getElementById("district-section").hidden = true;
+    document.getElementById("ask-ai-section").hidden = true;
+    document.getElementById("record-current-heading").textContent = "Last Term in This Office";
+  }
   nameEl.textContent = displayName(official);
   document.getElementById("official-office").textContent = official.office;
   renderPartyField(id);
@@ -529,7 +569,7 @@ async function loadOfficialPage() {
   // District/contact context is optional/additive (see CONTRACT.md) — a
   // missing or failed districts.json fetch must not break the rest of the
   // profile page, it just leaves this section blank.
-  try {
+  if (!former) try {
     const districtsRes = await fetch("data/districts.json");
     if (districtsRes.ok) {
       const districts = await districtsRes.json();
@@ -551,7 +591,7 @@ async function loadOfficialPage() {
 
   // Ask-AI Q&A module is optional/additive (js/ask-ai.js) — a missing
   // script or failed init must not break the rest of the profile page.
-  if (typeof initAskAI === "function") {
+  if (!former && typeof initAskAI === "function") {
     try {
       initAskAI(id, official);
     } catch (err) {
@@ -561,6 +601,7 @@ async function loadOfficialPage() {
 
   wireRecordFilters(record.items || []);
   renderRecord(record.items || [], "all");
+  if (!(record.items || []).length) document.getElementById("record-coverage").textContent = "No curated items yet. This is not a statement that the official has taken no actions.";
   renderSourceNote(document.getElementById("record-source"), record.source);
 
   // Freshness notes are optional/additive (js/freshness.js) and not awaited:
@@ -574,7 +615,7 @@ async function loadOfficialPage() {
     }
   }
 
-  if (typeof renderDonorTreemap === "function") {
+  if ((!funding.source || !funding.source.availability) && typeof renderDonorTreemap === "function") {
     renderDonorTreemap("donor-treemap", funding);
   }
 }

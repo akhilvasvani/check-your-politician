@@ -1,1 +1,14 @@
-{}
+{
+  "mayor-raman": {
+    "period_end": "2026-10-28",
+    "source_url": "https://ethics.lacity.org/view/?document_id=149808"
+  },
+  "cd3-girvan": {
+    "period_end": "2026-10-28",
+    "source_url": "https://ethics.lacity.org/view/?document_id=149678"
+  },
+  "cd9-ugarte": {
+    "period_end": "2026-10-28",
+    "source_url": "https://ethics.lacity.org/view/?document_id=149679"
+  }
+}

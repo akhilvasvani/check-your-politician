@@ -1,33 +1,77 @@
 {
   "$id": "officials.schema.json",
   "title": "Officials registry (data/officials.json)",
-  "description": "Frozen index of covered officials, read directly by the frontend. Additive fields only — see CONTRACT.md.",
+  "description": "Frozen index of covered officials, read directly by the frontend. Additive fields only \u2014 see CONTRACT.md.",
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["id", "name", "office"],
+    "required": [
+      "id",
+      "name",
+      "office"
+    ],
     "properties": {
-      "id": { "type": "string" },
-      "name": { "type": "string" },
-      "office": { "type": "string" },
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "office": {
+        "type": "string"
+      },
       "party": {
-        "description": "Optional/additive (see CONTRACT.md). Structured party-affiliation data, sourced from a credible public record — never guessed.",
+        "description": "Optional/additive (see CONTRACT.md). Structured party-affiliation data, sourced from a credible public record \u2014 never guessed.",
         "type": "object",
-        "required": ["affiliation", "source"],
+        "required": [
+          "affiliation",
+          "source"
+        ],
         "properties": {
           "affiliation": {
             "type": "string",
-            "enum": ["Democrat", "Republican", "Independent", "Not publicly listed"]
+            "enum": [
+              "Democrat",
+              "Republican",
+              "Independent",
+              "Not publicly listed"
+            ]
           },
           "source": {
             "description": "Citation for the affiliation. May be null only when affiliation is 'Not publicly listed' and no source could be found.",
-            "type": ["object", "null"],
+            "type": [
+              "object",
+              "null"
+            ],
             "properties": {
-              "name": { "type": "string" },
-              "url": { "type": "string" }
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
             }
           }
         }
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "current",
+          "former"
+        ]
+      },
+      "term_start": {
+        "type": "string"
+      },
+      "term_expires": {
+        "type": "string"
+      },
+      "left_office_on": {
+        "type": "string"
+      },
+      "office_source": {
+        "type": "string"
       }
     }
   }

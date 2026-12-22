@@ -7,7 +7,8 @@
           "Re-Elect Karen Bass for Mayor 2026",
           "Re-Elect Karen Bass for Mayor 2026-General"
         ],
-        "election_result": null
+        "election_result": "lost",
+        "election_result_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=6"
       },
       "record": {
         "source": {
@@ -243,6 +244,1002 @@
           "url": "https://cityclerk.lacity.org/lacityclerkconnect/"
         },
         "fixture": "data/sources/records/cd15-official.json"
+      }
+    },
+    "mayor-raman": {
+      "funding": {
+        "committees": [
+          "Nithya Raman for Mayor 2026",
+          "Nithya Raman for Mayor General 2026"
+        ],
+        "committee_mapping_status": "verified",
+        "election_result": "won",
+        "election_result_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=49",
+        "campaign_kind": "initial",
+        "committee_ids": {
+          "Nithya Raman for Mayor 2026": "1487932",
+          "Nithya Raman for Mayor General 2026": "1492051"
+        },
+        "committee_mapping_source": "https://data.lacity.org/d/br3a-db9a",
+        "donor_type_attestations": {
+          "Aaron Sosnick": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146490",
+              "https://ethics.lacity.gov/viewdoc/150106"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Adam Conover": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150106"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Adam Gunther": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Adam Scott": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146490",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Adam Sieff": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/148465"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Aisha Muharrar": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Akash Raman": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150106"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Alan Yang": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150106"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Alexa Sheridan": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146490",
+              "https://ethics.lacity.gov/viewdoc/148465"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Alexis Rappaport": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Andrew Slocum": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/144627",
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/146490",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Ann Sewill": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Anuradha Vikram": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146367",
+              "https://ethics.lacity.gov/viewdoc/146490",
+              "https://ethics.lacity.gov/viewdoc/148465"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Ashvin Nair": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146490",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Asian Democrats of Los Angeles County": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146490",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Committee"
+            ]
+          },
+          "Augustine Chung": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150106"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Bansari Shah": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/146800"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Barbara Bestor": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150106"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Benjamin Kramer": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Brian Wilson": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Bruce Fairty": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "California YIMBY Victory Fund": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146490",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Committee"
+            ]
+          },
+          "Carlton Calvin": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146490",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Casey Chandrasekaran": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150106"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Charles Cheever": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Christina Angelides": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Christine Ko": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146490",
+              "https://ethics.lacity.gov/viewdoc/150106"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Dan Mintz": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150106"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Daniel Schofield": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150106"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "David Fetterman": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/146353",
+              "https://ethics.lacity.gov/viewdoc/150107"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          }
+        }
+      },
+      "record": {
+        "source": {
+          "name": "Office of Mayor Nithya Raman - Executive Directives",
+          "url": "https://mayor.lacity.gov/executive-directives"
+        },
+        "fixture": "data/sources/records/mayor-raman.json"
+      }
+    },
+    "cd3-girvan": {
+      "funding": {
+        "committees": [
+          "Barri Worth Girvan for City Council 2026",
+          "Barri Worth Girvan for City Council 2026 - General"
+        ],
+        "committee_mapping_status": "verified",
+        "election_result": "won",
+        "election_result_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=49",
+        "campaign_kind": "initial",
+        "committee_ids": {
+          "Barri Worth Girvan for City Council 2026": "1478482",
+          "Barri Worth Girvan for City Council 2026 - General": "1492340"
+        },
+        "committee_mapping_source": "https://data.lacity.org/d/br3a-db9a",
+        "donor_type_attestations": {
+          "Drew Pomerance": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/142985",
+              "https://ethics.lacity.gov/viewdoc/146037",
+              "https://ethics.lacity.gov/viewdoc/148376"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Kanchan Mattoo": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146037"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Barri Worth Girvan": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146037",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Aaron Wolk": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "AFSCME Local 3634": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/140991",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Committee"
+            ]
+          },
+          "AFSCME, AFL-CIO Council 36 PAC": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/142985",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Committee"
+            ]
+          },
+          "Allan Mutchnik": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/140991",
+              "https://ethics.lacity.gov/viewdoc/146037"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Amy Krivis": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/138718",
+              "https://ethics.lacity.gov/viewdoc/140991",
+              "https://ethics.lacity.gov/viewdoc/142985",
+              "https://ethics.lacity.gov/viewdoc/146037"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Anthony Rendon": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146037"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Brian Bergman": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/138718",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Cecelia Feiler": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/140991",
+              "https://ethics.lacity.gov/viewdoc/149685"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Claudia Samuels": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/143684"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Dorit Evenhaim": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/138718",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Eric Kingsley": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146037"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Gregory Girvan": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146037"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Heather Rozman": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/142985",
+              "https://ethics.lacity.gov/viewdoc/148376"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Howard Welinsky": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146037"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Ida Worth": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146037"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "International Union of Operating Engineers Local 12": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/138718",
+              "https://ethics.lacity.gov/viewdoc/148376"
+            ],
+            "filing_categories": [
+              "Committee"
+            ]
+          },
+          "Ira Halpern": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/138718",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Jaime Sebba": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Jared Irmas": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/140991",
+              "https://ethics.lacity.gov/viewdoc/146037"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Joshua Englander": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146037",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Juan Suarez": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/140991",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Julie Platt": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/138718",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Julie Zeisler": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/138718",
+              "https://ethics.lacity.gov/viewdoc/140991",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Kevin Tamaki": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146037",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Laborers' Local 300": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/140991",
+              "https://ethics.lacity.gov/viewdoc/148376"
+            ],
+            "filing_categories": [
+              "Small Contributor Committee"
+            ]
+          },
+          "Lloyd Levine": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/133718",
+              "https://ethics.lacity.gov/viewdoc/146037"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Los Angeles College Guild": {
+            "type": "unknown",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/138718",
+              "https://ethics.lacity.gov/viewdoc/146846"
+            ],
+            "filing_categories": [
+              "Committee",
+              "Other: Non-Individual"
+            ]
+          }
+        }
+      },
+      "record": {
+        "source": {
+          "name": "LA City Clerk - Council File Management System",
+          "url": "https://cityclerk.lacity.org/lacityclerkconnect/"
+        },
+        "fixture": "data/sources/records/cd3-girvan.json"
+      }
+    },
+    "cd9-ugarte": {
+      "funding": {
+        "committees": [
+          "Jose Ugarte for City Council 2026",
+          "Jose Ugarte for City Council 2026-General"
+        ],
+        "committee_mapping_status": "verified",
+        "election_result": "won",
+        "election_result_source": "https://cityclerk.lacity.org/election/EXE-066-26%28with_attachments%29.pdf#page=49",
+        "campaign_kind": "initial",
+        "committee_ids": {
+          "Jose Ugarte for City Council 2026": "1478846",
+          "Jose Ugarte for City Council 2026-General": "1492087"
+        },
+        "committee_mapping_source": "https://data.lacity.org/d/br3a-db9a",
+        "donor_type_attestations": {
+          "Aaron Cohen": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/139063",
+              "https://ethics.lacity.gov/viewdoc/141023",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Al Malaikah Auditorium Co.": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/139063",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ]
+          },
+          "Amy Conroy": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Avelino Valencia for State Assembly 2026": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/139063",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Committee"
+            ]
+          },
+          "Brad Conroy": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/139063",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Curtis Earnest": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Daniel Tenenblatt": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/141023",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "David Friedman": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/139063",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "David Ryu": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Doreen Tenenblatt": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/143002",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Felipe Fuentes": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/139063",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Fred Wolf": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/139063",
+              "https://ethics.lacity.gov/viewdoc/149677"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Genevieve Arce": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Grant Ross": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/141023",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Heather Rozman": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/143002",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Hollywood Chamber of Commerce PAC": {
+            "type": "unknown",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/141023",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Committee",
+              "Other: Non-Individual"
+            ]
+          },
+          "Jacqueline Martinez": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/145720",
+              "https://ethics.lacity.gov/viewdoc/148427"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Jason Rimokh": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/139063",
+              "https://ethics.lacity.gov/viewdoc/148436"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Jeff Scapa": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/139063",
+              "https://ethics.lacity.gov/viewdoc/148436"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Jeffrey Kavin": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/141023",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Jeffrey Neu": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/143002",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Jorge Larrea": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/139063",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "June Richard": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "L.A. Taxi Cooperative, Inc. dba Yellow Cab": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ]
+          },
+          "Lawrence Jacobson": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/141023",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Lisa Korbatov": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/141023",
+              "https://ethics.lacity.gov/viewdoc/150466"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Malik Omar King": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          },
+          "Mark Gonzalez for Assembly 2026": {
+            "type": "pac",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Committee"
+            ]
+          },
+          "Marys Cake Shop": {
+            "type": "business",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/148436"
+            ],
+            "filing_categories": [
+              "Other: Non-Individual"
+            ]
+          },
+          "Michael Castillo": {
+            "type": "individual",
+            "sources": [
+              "https://ethics.lacity.gov/viewdoc/135927",
+              "https://ethics.lacity.gov/viewdoc/145720"
+            ],
+            "filing_categories": [
+              "Individual"
+            ]
+          }
+        }
+      },
+      "record": {
+        "source": {
+          "name": "LA City Clerk - Council File Management System",
+          "url": "https://cityclerk.lacity.org/lacityclerkconnect/"
+        },
+        "fixture": "data/sources/records/cd9-ugarte.json"
       }
     }
   }

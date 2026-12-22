@@ -20,12 +20,13 @@
         One marker per City Council district, plus a separate Mayor marker at Los Angeles City Hall.
         District shapes are the City of Los Angeles's own adopted boundaries
         (<a href="https://geohub.lacity.org/datasets/lahub::la-city-council-districts-adopted-2021/about" target="_blank" rel="noopener noreferrer">LA GeoHub, adopted 2021</a>).
-        Hover or focus a marker for a name and funding summary; select it to open the full profile.
+        Hover or focus a marker for funding or vacancy details; select it to open the profile or district information.
       </p>
 
       <div class="map-legend" aria-hidden="false">
-        <span class="map-legend-item"><span class="map-legend-swatch map-legend-swatch-district" aria-hidden="true">1</span> LA City Council district marker (click for profile)</span>
+        <span class="map-legend-item"><span class="map-legend-swatch map-legend-swatch-district" aria-hidden="true">1</span> LA City Council district marker</span>
         <span class="map-legend-item"><span class="map-legend-swatch map-legend-swatch-mayor" aria-hidden="true">&#9733;</span> Mayor marker (citywide, not a district)</span>
+        <span class="map-legend-item">Dashed marker: vacant council seat</span>
         <span class="map-legend-item"><span class="map-legend-swatch map-legend-swatch-boundary" aria-hidden="true"></span> LA City Council district boundary</span>
       </div>
 
@@ -34,12 +35,14 @@
         If the map above doesn't load, every official is still listed and linked below.
       </p>
       <noscript>
-        <p class="citymap-fallback-note">JavaScript is required for the interactive map. All 16 officials are listed below.</p>
+        <p class="citymap-fallback-note">JavaScript is required for the interactive map. Current officials and vacant seats are listed below.</p>
       </noscript>
     </section>
 
-    <h2 id="officials-heading" class="officials-heading">All Officials</h2>
+    <h2 id="officials-heading" class="officials-heading">Current Officials and Seats</h2>
     <div id="official-list" class="official-grid" aria-labelledby="officials-heading"></div>
+    <h2 id="former-officials-heading" class="officials-heading">Former Officeholders</h2>
+    <div id="former-official-list" class="official-grid" aria-labelledby="former-officials-heading"></div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
