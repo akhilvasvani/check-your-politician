@@ -405,8 +405,66 @@
         "committees": [
           "John Lee for City Council 2024"
         ],
+        "schedule_a_carryover": {
+          "committee": "John Lee for City Council 2024",
+          "committee_id": "1453331",
+          "election": "2024-03-05",
+          "start": "2024-01-01",
+          "first": {"end": "2024-01-20", "document": "113193"},
+          "amended": {"end": "2024-02-17", "document": "115698"},
+          "evidence": "113193 pp. 4-5 plus original 115144 pp. 4-9 reconcile to 115698 pp. 4-10. One occurrence per signed witness; not a general overlap rule.",
+          "columns": ["name", "date", "signed_amount", "city", "state", "zip", "occupation", "employer"],
+          "witnesses": [
+            ["Young Lee", "2024-01-01", 100, "Newport Beach", "CA", "92660", "Retired", "Retired"],
+            ["Asian American Hotel Owners Association", "2024-01-03", 900, "Atlanta", "GA", "30328", null, null],
+            ["Jennifer Coots", "2024-01-03", 900, "Long Beach", "CA", "90803", "Retired", "Retired"],
+            ["Orange County Attorneys Association PAC", "2024-01-03", 900, "Santa Ana", "CA", "92701", null, null],
+            ["Jerry E Weeks", "2024-01-09", 250, "Los Angeles", "CA", "91311", "Retired", "Retired"],
+            ["Harry Wong", "2024-01-09", 900, "North Hills", "CA", "91343", "Chief Operating Officer", "Technology Trading Company"],
+            ["Kari Negri", "2024-01-12", 500, "Toluca Lake", "CA", "91602", "Chief Executive Officer", "SKY Properties Inc"],
+            ["Robert Arcos", "2024-01-13", 500, "Los Angeles", "CA", "90012", "Chief-Bureau of Investigation", "Los Angeles County"],
+            ["LARRY STEARN", "2024-01-13", 250, "Thousand Oaks", "CA", "91360", "MORTGAGE BANKER", "SELF EMPLOYED"],
+            ["Thomas Stephenson", "2024-01-13", 200, "Los Angeles", "CA", "91304", "Retired", "Retired"],
+            ["Valley Seafood Market", "2024-01-13", 800, "North Hills", "CA", "91343", null, null],
+            ["Robert Arcos", "2024-01-19", -500, "Los Angeles", "CA", "90012", "Chief-Bureau of Investigation", "Los Angeles County"]
+          ]
+        },
         "election_result": "won",
         "donor_type_attestations": {
+          "BCD Restaurants": {
+            "type": "business",
+            "sources": ["https://ethics.lacity.gov/viewdoc/115701"],
+            "filing_categories": ["Other: Non-Individual"],
+            "reviewed_contributions": [
+              {
+                "date": "2024-02-27",
+                "amount": 900,
+                "committee_id": "1453331",
+                "period_from": "2024-02-18",
+                "period_to": "2024-02-28",
+                "document_id": "115701",
+                "schedule": "A",
+                "page": 4
+              }
+            ]
+          },
+          "Best Western Hollywood Plaza Inn": {
+            "type": "business",
+            "sources": ["https://ethics.lacity.gov/viewdoc/108704"],
+            "filing_categories": ["Other: Non-Individual"],
+            "reviewed_contributions": [
+              {
+                "date": "2023-06-10",
+                "amount": 900,
+                "committee_id": "1453331",
+                "period_from": "2023-01-01",
+                "period_to": "2023-06-30",
+                "document_id": "108704",
+                "schedule": "A",
+                "page": 6
+              }
+            ]
+          },
           "All Health": {
             "type": "business",
             "sources": [

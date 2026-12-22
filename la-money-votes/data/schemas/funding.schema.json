@@ -54,7 +54,8 @@
                 "date": { "type": "string" },
                 "amount": { "type": "number" },
                 "source_url": { "type": ["string", "null"] },
-                "provenance": { "$ref": "provenance.schema.json" }
+                "provenance": { "$ref": "provenance.schema.json" },
+                "also_reported_in": { "$ref": "provenance.schema.json" }
               }
             }
           }

@@ -72,6 +72,7 @@ COL_PERIOD_END = "Period End Date"
 COL_AMOUNT = "Contribution Amount"
 COL_TYPE = "Contribution Type"
 COL_ELECTION_DATE = "Election Date"
+IDENTITY_FIELDS = ("Contributor City", "Contributor State", "Contributor Zip", COL_OCCUPATION, COL_EMPLOYER)
 
 # Only these Contribution Type values represent money/goods given by an
 # identifiable donor. Excluded: "Unitemized" rows (Contributor is a bucket
@@ -162,6 +163,14 @@ def normalize_api_row(row: dict) -> dict:
         COL_AMOUNT: row.get("con_amount"),
         COL_TYPE: row.get("con_type"),
         COL_ELECTION_DATE: row.get("election_date"),
+        "Contributor City": row.get("con_city_nm"),
+        "Contributor State": row.get("con_state_nm"),
+        "Contributor Zip": row.get("con_zip_cd"),
+        "Form": row.get("form"),
+        "Schedule": row.get("schedule"),
+        "Memo": row.get("memo"),
+        "Contribution Description": row.get("con_desc"),
+        "Intermediary Name": row.get("int_name"),
     }
 
 
@@ -297,12 +306,50 @@ def attestation_applies(donor, attestation):
          c["period_to"], c["document_id"])
         for c in attestation["reviewed_contributions"]
     )
-    return bool(expected) and expected == Counter(
-        reviewed_contribution_key(c) for c in donor["contributions"]
-    )
+    # Type reviews attest to filing observations, not a count of payments.
+    observed = Counter()
+    for c in donor["contributions"]:
+        observed[reviewed_contribution_key(c)] += 1
+        if "also_reported_in" in c:
+            other = c["also_reported_in"]
+            observed[reviewed_contribution_key(dict(c, provenance=other, source_url=other["source_url"]))] += 1
+    return bool(expected) and expected == observed
 
 
-def build_donors(rows, statement_links=None, retrieved_at=None, methodology_version=None, source_name=None, source_notes=None, filing_link_attestations=None):
+def reconcile_carryover(name, entries, contributions, review, links):
+    """Attach the second disclosure to the first, only for reviewed signed pairs."""
+    first, amended = {}, {}
+    for i, ((row, amount), c) in enumerate(zip(entries, contributions)):
+        if (row.get(COL_COMMITTEE) != review["committee"]
+                or row.get(COL_COMMITTEE_ID) != review["committee_id"]
+                or parse_date(row.get(COL_ELECTION_DATE)) != review["election"]
+                or row.get(COL_TYPE) != "Monetary Contributions (Itemized)"
+                or row.get("Form") != "CA460" or row.get("Schedule") != "A"
+                or any(row.get(k) for k in ("Memo", "Contribution Description", "Intermediary Name"))):
+            continue
+        if not c.get("source_url"):
+            continue
+        period = (c.get("provenance") or {}).get("reporting_period") or {}
+        key = (review["committee_id"], review["start"], period.get("to"), review["committee"].casefold())
+        if period.get("from") != review["start"] or links.get(key) != c["source_url"]:
+            continue
+        witness = (name, c["date"], amount, *(row.get(k) or None for k in IDENTITY_FIELDS))
+        for side, index in (("first", first), ("amended", amended)):
+            filing = review[side]
+            if period["to"] == filing["end"] and filing_document_id(links[key]) == filing["document"]:
+                index.setdefault(witness, i)
+
+    # Each witness was observed exactly once in each PDF. Even if a future
+    # export repeats both sides, never cancel more than that one pair.
+    removed = set()
+    for witness in first.keys() & amended.keys() & {tuple(w) for w in review["witnesses"]}:
+        i, j = first[witness], amended[witness]
+        contributions[i]["also_reported_in"] = contributions[j]["provenance"]
+        removed.add(j)
+    return [c for i, c in enumerate(contributions) if i not in removed]
+
+
+def build_donors(rows, statement_links=None, retrieved_at=None, methodology_version=None, source_name=None, source_notes=None, filing_link_attestations=None, carryover=None):
     statement_links = statement_links or {}
     grouped = {}
     # Source responses without these optional fields need an explicit warning.
@@ -323,13 +370,11 @@ def build_donors(rows, statement_links=None, retrieved_at=None, methodology_vers
 
     donors = []
     for name, entries in grouped.items():
-        total = Decimal(0)
         contributions = []
         employers = []
         occupations = []
         has_occupation_or_employer = False
         for row, amount in entries:
-            total += Decimal(str(amount))
             contrib_date = parse_date(row.get(COL_DATE))
             entry = {"date": contrib_date, "amount": amount}
             link_key = (
@@ -378,9 +423,12 @@ def build_donors(rows, statement_links=None, retrieved_at=None, methodology_vers
         # ties by name. Missing employers never replace a known one.
         employer = max(employers, key=lambda e: (e[0], e[1].casefold(), e[1]))[1] if employers else None
         occupation = max(occupations, key=lambda e: (e[0], e[1].casefold(), e[1]))[1] if occupations else None
+        # Reconcile while source rows and output observations are still aligned.
+        if carryover:
+            contributions = reconcile_carryover(name, entries, contributions, carryover, statement_links)
         # Same-day entries also need an order independent of incoming rows.
         contributions.sort(key=lambda c: (c["date"] or "", json.dumps(c, sort_keys=True)))
-        total = round(total, 2)
+        total = round(sum(Decimal(str(c["amount"])) for c in contributions), 2)
         donors.append(
             {
                 "name": name,
@@ -467,6 +515,7 @@ def build_funding_payload(official, rows, entry, statement_links, today, retriev
             source_name=source_block["name"],
             source_notes=source_notes,
             filing_link_attestations=entry["funding"].get("filing_link_attestations"),
+            carryover=entry["funding"].get("schedule_a_carryover"),
         ),
     }
     # Filing reviewer attestations are scoped to one person/office profile.
